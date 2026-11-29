@@ -77,6 +77,181 @@ html.gh-music-motion #all-tracks .gh-song-wrap.gh-music-reveal{
   opacity:1!important;filter:none!important;transform:none!important;transition:none!important;
  }
 }
+</style><style id="gh-music-unified-style">
+/* GHUKASI MUSIC — match the home page's dark nocturne / neon-green design.
+   Visual-only. All original sections, song links, search, filters and player stay intact. */
+body.gh-music-page{
+  --acid:#d8ff54;
+  background:#08080c!important;
+  color:#f6f6f4!important;
+}
+body.gh-music-page .sub-hero{
+  background:
+    radial-gradient(ellipse at 79% 45%,#36345f 0%,#1b152c 36%,transparent 68%),
+    radial-gradient(ellipse at 7% 85%,#334a2538 0%,transparent 54%),
+    #08080c!important;
+  border-bottom:1px solid #454055!important;
+}
+body.gh-music-page .sub-hero::before{
+  content:"";position:absolute;left:-15%;bottom:-34%;
+  width:60vw;height:60vw;border-radius:50%;
+  background:#6f4df322;filter:blur(115px);pointer-events:none;z-index:-1;
+}
+body.gh-music-page .sub-hero .breadcrumb,
+body.gh-music-page .sub-hero .desc,
+body.gh-music-page .sub-hero .sub-meta{color:#bbb8cb!important}
+body.gh-music-page .sub-hero .section-tag,
+body.gh-music-page .sub-hero .section-tag::before{color:#d8ff54!important}
+body.gh-music-page .sub-hero h1{
+  color:#f8f7f4!important;letter-spacing:-.075em!important;
+  font-family:'Archivo Black',sans-serif!important;
+}
+body.gh-music-page .sub-hero h1 em{color:#d8ff54!important}
+body.gh-music-page .sub-hero .hero-artwork::before{
+  border-color:#bdaaff20!important;
+  box-shadow:0 0 0 43px #897dff13,0 0 100px #d8ff5412!important;
+}
+body.gh-music-page .sub-hero .hero-artwork img{
+  border-radius:13px!important;box-shadow:0 30px 80px #000c,0 0 75px #c6ff5430!important;
+}
+body.gh-music-page .sub-hero .hero-artwork::after{
+  background:#d8ff54!important;color:#12170d!important;border-radius:3px!important;
+}
+body.gh-music-page .discography-page{
+  background:radial-gradient(ellipse at 86% 8%,#29213e55,transparent 45%),#0b0a12!important;
+  color:#f6f5f8!important;
+  border-top:1px solid #272339!important;
+}
+body.gh-music-page .discography-page .section-tag,
+body.gh-music-page .discography-page .section-tag.dark{
+  color:#c3b8d0!important;letter-spacing:.13em!important;
+}
+body.gh-music-page .discography-page .section-tag::before{background:#d8ff54!important}
+body.gh-music-page .discography-page .page-title{
+  color:#f7f6f4!important;
+  font:900 clamp(48px,6.55vw,108px)/.9 'Archivo Black',sans-serif!important;
+  letter-spacing:-.075em!important;
+  text-transform:uppercase;
+}
+body.gh-music-page .discography-page .page-title em{color:#d8ff54!important}
+body.gh-music-page .discography-page .page-desc{color:#c1bdcd!important;font-size:15px!important;line-height:1.8!important}
+body.gh-music-page .discography-page .controls{
+  display:flex!important;align-items:center!important;gap:13px!important;
+  padding:20px 19px!important;
+  background:#171522!important;
+  border:1px solid #3e3a50!important;border-radius:13px!important;
+  box-shadow:0 12px 35px #0003!important;
+}
+body.gh-music-page .discography-page .controls input,
+body.gh-music-page .discography-page .controls select{
+  background:#0d0b15!important;
+  color:#f6f5fa!important;
+  border:1px solid #4d4761!important;
+  border-radius:8px!important;
+  min-height:43px!important;
+}
+body.gh-music-page .discography-page .controls input::placeholder{color:#9593a7!important}
+body.gh-music-page .discography-page .controls input:focus-visible,
+body.gh-music-page .discography-page .controls select:focus-visible{
+  outline:2px solid #d8ff54!important;outline-offset:2px!important;
+}
+body.gh-music-page .discography-page .filter{gap:6px!important}
+body.gh-music-page .discography-page .filter button{
+  background:#252136!important;color:#d0cdd9!important;
+  border:1px solid #5a526b!important;border-radius:7px!important;
+  min-height:43px!important;padding:10px 13px!important;
+  font-size:10px!important;font-weight:800!important;
+}
+body.gh-music-page .discography-page .filter button.active,
+body.gh-music-page .discography-page .filter button[aria-pressed="true"]{
+  background:#d8ff54!important;color:#10110c!important;border-color:#d8ff54!important;
+}
+body.gh-music-page .discography-page .count{
+  color:#b6afca!important;letter-spacing:.12em!important;
+}
+body.gh-music-page .discography-page .songs{
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  gap:13px!important;
+}
+body.gh-music-page .discography-page .gh-song-wrap{
+  position:relative;min-width:0;
+}
+body.gh-music-page .discography-page .song,
+body.gh-music-page .discography-page .gh-song-wrap>.song{
+  display:block;
+  min-width:0!important;
+  background:#181622!important;
+  color:#f8f7fa!important;
+  border:1px solid #413951!important;
+  border-radius:11px!important;
+  padding:8px 8px 13px!important;
+  box-shadow:0 12px 30px #0002!important;
+  transform:none!important;
+  transition:background .25s,border-color .25s,box-shadow .25s!important;
+}
+body.gh-music-page .discography-page .song:hover,
+body.gh-music-page .discography-page .gh-song-wrap:hover>.song{
+  border-color:#baff56a1!important;background:#221f30!important;
+  box-shadow:0 19px 35px #0007,0 0 25px #d8ff5420!important;
+}
+body.gh-music-page .discography-page .song[hidden],
+body.gh-music-page .discography-page .gh-song-wrap:has(>.song[hidden]){
+  display:none!important;
+}
+body.gh-music-page .discography-page .song .cover{
+  border-radius:7px!important;overflow:hidden!important;
+}
+body.gh-music-page .discography-page .song .cover img{
+  transition:transform .4s ease!important;
+}
+body.gh-music-page .discography-page .song:hover .cover img{
+  transform:scale(1.075)!important;
+}
+body.gh-music-page .discography-page .song strong{
+  color:#f5f5f8!important;
+  font:800 12px/1.35 'DM Sans',sans-serif!important;
+  min-height:30px!important;
+  margin:10px 3px 5px!important;
+}
+body.gh-music-page .discography-page .song small{
+  color:#b4b1bf!important;font-size:10px!important;margin:0 3px!important;
+}
+body.gh-music-page .discography-page .song .arrow{
+  background:#d8ff54!important;color:#131710!important;
+}
+body.gh-music-page .discography-page .more-button{
+  background:transparent!important;
+  border:1px solid #8b9b65!important;
+  color:#d8ff54!important;
+  border-radius:7px!important;
+}
+body.gh-music-page .discography-page .more-button:hover{
+  background:#252b20!important;border-color:#d8ff54!important;
+}
+body.gh-music-page .discography-page .more-count{color:#b4afbf!important}
+body.gh-music-page .page-footer{
+  background:#08080c!important;border-top:1px solid #3b3449!important;
+}
+body.gh-music-page .page-footer .huge{color:#f6f6f3!important}
+body.gh-music-page .page-footer .huge span{color:#d8ff54!important}
+@media(max-width:1280px){
+ body.gh-music-page .discography-page .songs{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+}
+@media(max-width:1000px){
+ body.gh-music-page .discography-page .songs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(max-width:700px){
+ body.gh-music-page .discography-page .songs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ body.gh-music-page .discography-page{padding:65px 0!important}
+ body.gh-music-page .discography-page .controls{padding:12px!important;gap:9px!important}
+ body.gh-music-page .discography-page .controls input{flex:1 0 100%;width:100%;min-width:0}
+}
+@media(max-width:520px){
+ body.gh-music-page .discography-page .songs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ body.gh-music-page .discography-page .page-title{font-size:clamp(40px,10vw,74px)!important}
+ body.gh-music-page .discography-page .song strong{font-size:12px!important}
+ body.gh-music-page .discography-page .filter button{padding:9px 11px!important}
+}
 </style></head>
 <body class="gh-music-page"><div id="gh-intro-loader" aria-hidden="true"><div class="gh-load-content"><div class="gh-load-mark">GHUK<span>A</span>SI</div><div class="gh-load-line"><i></i></div><div class="gh-load-meta"><span>EXPERIENCE LOADING</span><span id="gh-load-percent">0%</span></div></div></div>
 <script id="gh-intro-loader-script">
