@@ -45,6 +45,113 @@ musicEyebrow:"ՊԱՇՏՈՆԱԿԱՆ ԵՐԳԱՑԱՆԿ / GHUKASI",musicTitle:"ԱՄ�
 bioEyebrow:"ԱՐՏԻՍՏԻ ՄԱՍԻՆ / ԴԵՆԻՍ ՂՈՒԿԱՍՅԱՆ",bioHeroTitle:"ՀՆՉՅՈՒՆԻ<br><em>ՀԵՏԵՎՈՒՄ</em>",bioHeroDesc:"Ծանոթացիր Դենիս Ղուկասյանի՝ GHUKASI-ի հետ։ Նա անկախ էլեկտրոնային երաժշտության արտիստ է, որը միավորում է մեղեդին, բասն ու զգացմունքները։",bioRead:"ԿԱՐԴԱԼ ՊԱՏՄՈՒԹՅՈՒՆԸ ↘",bioStoryTag:"01 / ՊԱՏՄՈՒԹՅՈՒՆ",bioStoryTitle:"ՍՏԵՂԾՎԱԾ<br><em>ԵՐԱԺՇՏՈՒԹՅՈՒՆԻՑ</em>",bioAboutTitle:"Սեփական հնչողություն",bioParaOne:"GHUKASI-ն Դենիս Ղուկասյանի բեմական անունն է։ Նա անկախ արտիստ է, որը ստեղծագործում է Deep House, Tech House, EDM և Dance ժանրերում։",bioParaTwo:"Նրա երաժշտությունը միավորում է խոր բաս, մթնոլորտային մեղեդիներ, եռանդուն պարային ռիթմեր և հիշվող վոկալային մոտիվներ։ Յուրաքանչյուր երգ համադրում է զգացմունքն ու ակումբային էներգիան։",bioParaThree:"Նրա պաշտոնական երգացանկում են DREAMS ալբոմն ու Fell in Love, Adrenaline, In the Sound և Fly Away սինգլները։ Երաժշտությունը հասանելի է պաշտոնական հարթակներում։",bioAllMusic:"ԲԱՑԵԼ ԲՈԼՈՐ 111 ԵՐԳԵՐԸ ↗",bioIdentityTag:"ԱՐՏԻՍՏԻ ԻՆՔՆՈՒԹՅՈՒՆ / GHUKASI",bioIdentityText:"Սեփական երաժշտական ոճ և մեկ պաշտոնական հարթակ՝ երաժշտության, շապիկների և արտիստի մասին տեղեկությունների համար։",bioMusicBrainz:"MUSICBRAINZ-Ի ՊԱՇՏՈՆԱԿԱՆ ԷՋԸ ↗",bioFactArtist:"ԲԵՄԱԿԱՆ ԱՆՈՒՆ",bioFactReal:"ԻՐԱԿԱՆ ԱՆՈՒՆ",bioFactGenre:"ԺԱՆՐԵՐ",bioVisualTag:"02 / ՎԻԶՈՒԱԼ ԱՇԽԱՐՀ",bioVisualTitle:"GHUKASI-Ի<br><em>ԱՇԽԱՐՀԸ</em>",bioVisualIntro:"Արտիստի պաշտոնական պատկերներն ու երաժշտական շապիկները GHUKASI-ի բաց պրոֆիլներից։",bioVisualProfile:"Արտիստի պաշտոնական նկարը",bioVisualChannel:"Ալիքի պաշտոնական նկարը",bioVisualAlbum:"Ալբոմի պաշտոնական շապիկը",bioVisualNote:"Սրանք հաստատված պրոֆիլային պատկերներ և շապիկներ են, ոչ թե անձնական դիմանկարներ։",bioConnectTag:"03 / ՊԱՇՏՈՆԱԿԱՆ ՀԱՐԹԱԿՆԵՐ",bioConnectTitle:"ՄՆԱՆՔ<br><em>ԿԱՊԻ ՄԵՋ</em>",bioConnectDesc:"Հետևիր GHUKASI-ին և բացահայտիր պաշտոնական երգերը, պրոֆիլներն ու տեսանյութերը։"
 }
 };
+/* Page-specific translations for the current GHUKASI layout, including DREAMS. */
+const MORE_TEXT={
+en:{
+ introLoading:"EXPERIENCE LOADING",mergedTag:"03 / GHUKASI MUSIC COLLECTION",mergedTitle:"TURN IT<br><em>UP</em>",mergedWorld:"ONE WORLD",
+ mergedIntro:"All GHUKASI music in one place. Tap an album cover or press <b>▶</b> to play available official previews right here.",
+ mergedSingles:"100 SINGLES",mergedDreamsTracks:"11 DREAMS TRACKS",mergedGenres:"DEEP HOUSE / EDM",
+ homeBrainz:"MUSICBRAINZ PROFILE ↗",homeLinkedIn:"LINKEDIN ↗",
+ dreamsNavMusic:"ALL MUSIC",dreamsKicker:"GHUKASI / OFFICIAL ALBUM / 2026",
+ dreamsLead:"An 11-track electronic music album by <strong>GHUKASI</strong>, the independent artist project of Denis Ghukasyan.",
+ dreamsSub:"DREAMS is an electronic album by GHUKASI with 11 compositions, released on January 14, 2026.",
+ dreamsDate:"14 JAN 2026",dreamsCount:"11 TRACKS",dreamsGenre:"HOUSE / ELECTRONIC",
+ dreamsListenApple:"LISTEN ON APPLE MUSIC ↗",dreamsSpotify:"GHUKASI ON SPOTIFY ↗",
+ dreamsTrackTag:"OFFICIAL TRACKLIST / DREAMS",dreamsTrackTitle:"ELEVEN <em>TRACKS</em>",
+ dreamsTrackIntro:"Original album sequence · Select a track to open its official Apple Music page.",
+ dreamsListen:"LISTEN ↗",dreamsBottomTag:"ABOUT THE ARTIST",dreamsBottomTitle:"THE SOUND OF <em>GHUKASI</em>",
+ dreamsBottomText:"GHUKASI is the independent electronic music project of Denis Ghukasyan. Discover his official biography, complete catalog, and music profiles.",
+ dreamsBiography:"ARTIST BIOGRAPHY ↗",dreamsDiscography:"COMPLETE DISCOGRAPHY ↗",dreamsMusicBrainz:"MUSICBRAINZ RELEASE ↗",dreamsBack:"BACK TO GHUKASI ↗",
+ newRelease:"NEW"
+},
+ru:{
+ introLoading:"ЗАГРУЗКА САЙТА",mergedTag:"03 / МУЗЫКА GHUKASI",mergedTitle:"ВКЛЮЧАЙ<br><em>ГРОМЧЕ</em>",mergedWorld:"ОДИН МИР",
+ mergedIntro:"Вся музыка GHUKASI в одном месте. Нажимай <b>▶</b> на обложках и слушай доступные официальные фрагменты прямо здесь.",
+ mergedSingles:"100 СИНГЛОВ",mergedDreamsTracks:"11 ТРЕКОВ DREAMS",mergedGenres:"DEEP HOUSE / EDM",
+ homeBrainz:"ПРОФИЛЬ MUSICBRAINZ ↗",homeLinkedIn:"LINKEDIN ↗",
+ dreamsNavMusic:"ВСЯ МУЗЫКА",dreamsKicker:"GHUKASI / ОФИЦИАЛЬНЫЙ АЛЬБОМ / 2026",
+ dreamsLead:"Альбом электронной музыки из 11 композиций от <strong>GHUKASI</strong> — независимого проекта Дениса Гукасяна.",
+ dreamsSub:"DREAMS — альбом GHUKASI из 11 композиций, выпущенный 14 января 2026 года.",
+ dreamsDate:"14 ЯНВ 2026",dreamsCount:"11 ТРЕКОВ",dreamsGenre:"HOUSE / ЭЛЕКТРОННАЯ МУЗЫКА",
+ dreamsListenApple:"СЛУШАТЬ В APPLE MUSIC ↗",dreamsSpotify:"GHUKASI В SPOTIFY ↗",
+ dreamsTrackTag:"ОФИЦИАЛЬНЫЙ ТРЕКЛИСТ / DREAMS",dreamsTrackTitle:"ОДИННАДЦАТЬ <em>ТРЕКОВ</em>",
+ dreamsTrackIntro:"Оригинальный порядок альбома. Выбери композицию, чтобы открыть её на Apple Music.",
+ dreamsListen:"СЛУШАТЬ ↗",dreamsBottomTag:"ОБ АРТИСТЕ",dreamsBottomTitle:"ЗВУЧАНИЕ <em>GHUKASI</em>",
+ dreamsBottomText:"GHUKASI — независимый музыкальный проект Дениса Гукасяна. Открой биографию артиста, полную дискографию и музыкальные профили.",
+ dreamsBiography:"БИОГРАФИЯ АРТИСТА ↗",dreamsDiscography:"ВСЯ ДИСКОГРАФИЯ ↗",dreamsMusicBrainz:"РЕЛИЗ В MUSICBRAINZ ↗",dreamsBack:"НА ГЛАВНУЮ GHUKASI ↗",
+ newRelease:"НОВИНКА"
+},
+he:{
+ introLoading:"האתר נטען",mergedTag:"03 / המוזיקה של GHUKASI",mergedTitle:"להגביר<br><em>את הקצב</em>",mergedWorld:"עולם אחד",
+ mergedIntro:"כל המוזיקה של GHUKASI במקום אחד. לחצו על <b>▶</b> בעטיפות כדי לשמוע קטעי האזנה רשמיים וזמינים.",
+ mergedSingles:"100 סינגלים",mergedDreamsTracks:"11 רצועות DREAMS",mergedGenres:"דיפ האוס / EDM",
+ homeBrainz:"פרופיל MUSICBRAINZ ↗",homeLinkedIn:"LINKEDIN ↗",
+ dreamsNavMusic:"כל המוזיקה",dreamsKicker:"GHUKASI / האלבום הרשמי / 2026",
+ dreamsLead:"אלבום אלקטרוני עם 11 קטעים מאת <strong>GHUKASI</strong>, הפרויקט העצמאי של דניס גוקסיאן.",
+ dreamsSub:"DREAMS הוא אלבום בן 11 קטעים, שיצא ב־14 בינואר 2026.",
+ dreamsDate:"14 בינו׳ 2026",dreamsCount:"11 רצועות",dreamsGenre:"האוס / אלקטרוני",
+ dreamsListenApple:"להאזנה ב־APPLE MUSIC ↗",dreamsSpotify:"GHUKASI ב־SPOTIFY ↗",
+ dreamsTrackTag:"רשימת רצועות רשמית / DREAMS",dreamsTrackTitle:"אחת עשרה <em>רצועות</em>",
+ dreamsTrackIntro:"סדר השירים המקורי באלבום. בחרו רצועה כדי לפתוח אותה ב־Apple Music.",
+ dreamsListen:"להאזנה ↗",dreamsBottomTag:"על האמן",dreamsBottomTitle:"הסאונד של <em>GHUKASI</em>",
+ dreamsBottomText:"GHUKASI הוא פרויקט המוזיקה האלקטרונית העצמאי של דניס גוקסיאן. כאן אפשר למצוא ביוגרפיה, דיסקוגרפיה ופרופילים רשמיים.",
+ dreamsBiography:"ביוגרפיית האמן ↗",dreamsDiscography:"דיסקוגרפיה מלאה ↗",dreamsMusicBrainz:"האלבום ב־MUSICBRAINZ ↗",dreamsBack:"חזרה ל־GHUKASI ↗",
+ newRelease:"חדש"
+},
+hy:{
+ introLoading:"ԿԱՅՔԸ ԲԵՌՆՎՈՒՄ Է",mergedTag:"03 / GHUKASI-Ի ԵՐԱԺՇՏՈՒԹՅՈՒՆԸ",mergedTitle:"ԱՎԵԼԱՑՐՈՒ<br><em>ՁԱՅՆԸ</em>",mergedWorld:"ՄԵԿ ԱՇԽԱՐՀ",
+ mergedIntro:"GHUKASI-ի ամբողջ երաժշտությունը մեկ տեղում։ Սեղմիր շապիկների <b>▶</b> նշանը՝ պաշտոնական հասանելի հատվածները լսելու համար։",
+ mergedSingles:"100 ՍԻՆԳԼ",mergedDreamsTracks:"DREAMS-Ի 11 ԵՐԳ",mergedGenres:"DEEP HOUSE / EDM",
+ homeBrainz:"MUSICBRAINZ-Ի ԷՋ ↗",homeLinkedIn:"LINKEDIN ↗",
+ dreamsNavMusic:"ԱՄԲՈՂՋ ԵՐԱԺՇՏՈՒԹՅՈՒՆԸ",dreamsKicker:"GHUKASI / ՊԱՇՏՈՆԱԿԱՆ ԱԼԲՈՄ / 2026",
+ dreamsLead:"<strong>GHUKASI</strong>-ի՝ Դենիս Ղուկասյանի անկախ նախագծի 11 ստեղծագործություններից կազմված էլեկտրոնային ալբոմը։",
+ dreamsSub:"DREAMS-ը GHUKASI-ի 11 ստեղծագործությամբ ալբոմն է՝ թողարկված 2026 թվականի հունվարի 14-ին։",
+ dreamsDate:"14 ՀՈՒՆՎԱՐԻ 2026",dreamsCount:"11 ԵՐԳ",dreamsGenre:"HOUSE / ԷԼԵԿՏՐՈՆԱՅԻՆ",
+ dreamsListenApple:"ԼՍԵԼ APPLE MUSIC-ՈՒՄ ↗",dreamsSpotify:"GHUKASI-Ն SPOTIFY-ՈՒՄ ↗",
+ dreamsTrackTag:"ՊԱՇՏՈՆԱԿԱՆ ԵՐԳԱՑԱՆԿ / DREAMS",dreamsTrackTitle:"ՏԱՍՆՄԵԿ <em>ԵՐԳ</em>",
+ dreamsTrackIntro:"Ալբոմի սկզբնական հերթականությունը։ Ընտրիր երգը՝ Apple Music-ում բացելու համար։",
+ dreamsListen:"ԼՍԵԼ ↗",dreamsBottomTag:"ԱՐՏԻՍՏԻ ՄԱՍԻՆ",dreamsBottomTitle:"GHUKASI-Ի <em>ՀՆՉՅՈՒՆԸ</em>",
+ dreamsBottomText:"GHUKASI-ն Դենիս Ղուկասյանի անկախ էլեկտրոնային երաժշտության նախագիծն է։ Բացահայտիր նրա կենսագրությունը, ամբողջ երգացանկը և պաշտոնական էջերը։",
+ dreamsBiography:"ԱՐՏԻՍՏԻ ԿԵՆՍԱԳՐՈՒԹՅՈՒՆ ↗",dreamsDiscography:"ԱՄԲՈՂՋ ԵՐԳԱՑԱՆԿԸ ↗",dreamsMusicBrainz:"ԹՈՂԱՐԿՈՒՄԸ MUSICBRAINZ-ՈՒՄ ↗",dreamsBack:"ՎԵՐԱԴԱՌՆԱԼ GHUKASI ↗",
+ newRelease:"ՆՈՐ"
+}
+};
+for(const code of ['ru','he','hy']) Object.assign(TEXT[code],MORE_TEXT[code]);
+TEXT.en=MORE_TEXT.en;
+const EXTRA_LABELS={
+ '.gh-merged-head .section-tag':'mergedTag',
+ '.gh-merged-head h2':'mergedTitle',
+ '.gh-merged-world strong':'mergedWorld',
+ '.gh-merged-intro > p':'mergedIntro',
+ '.gh-merged-tags span:nth-child(1)':'mergedSingles',
+ '.gh-merged-tags span:nth-child(2)':'mergedDreamsTracks',
+ '.gh-merged-tags span:nth-child(3)':'mergedGenres',
+ '.about-links a[href*="musicbrainz.org"]':'homeBrainz',
+ '.about-links a.about-linkedin':'homeLinkedIn',
+ '.gh-load-meta span:first-child':'introLoading',
+ '.album-hero .album-breadcrumb a:nth-child(2)':'dreamsNavMusic',
+ '.album-hero .album-kicker':'dreamsKicker',
+ '.album-hero .album-lead':'dreamsLead',
+ '.album-hero .album-sub':'dreamsSub',
+ '.album-hero .album-details span:nth-child(1)':'dreamsDate',
+ '.album-hero .album-details span:nth-child(2)':'dreamsCount',
+ '.album-hero .album-details span:nth-child(3)':'dreamsGenre',
+ '.album-hero .album-actions a:nth-child(1)':'dreamsListenApple',
+ '.album-hero .album-actions a:nth-child(2)':'dreamsSpotify',
+ '.track-section .section-tag':'dreamsTrackTag',
+ '.track-section .section-heading':'dreamsTrackTitle',
+ '.track-section .track-intro':'dreamsTrackIntro',
+ '.track-section .track-list .track a':'dreamsListen',
+ '.album-bottom .section-tag':'dreamsBottomTag',
+ '.album-bottom .section-heading':'dreamsBottomTitle',
+ '.album-bottom .album-shell > p':'dreamsBottomText',
+ '.album-bottom .album-actions a:nth-child(1)':'dreamsBiography',
+ '.album-bottom .album-actions a:nth-child(2)':'dreamsDiscography',
+ '.album-bottom .album-actions a:nth-child(3)':'dreamsMusicBrainz',
+ '.album-footer a':'dreamsBack'
+};
+const EXTRA_HTML_KEYS=new Set(['mergedTitle','mergedIntro','dreamsLead','dreamsTrackTitle','dreamsBottomTitle']);
+
 const HOME={
 '.header nav a[href="#music"]':'navReleases','.header nav a[href="#catalog"]':'navCatalog','.header nav a[href="#bio"]':'navArtist','.header nav a[href="#video"]':'navVideos','.header-cta':'navListen','.mobile-menu summary':'menu','.mobile-panel a[href="#music"]':'navReleases','.mobile-panel a[href="#catalog"]':'navCatalog','.mobile-panel a[href="#bio"]':'navArtist','.mobile-panel a[href="#video"]':'navVideos',
 '.hero-topline span:first-child':'homeTop','.hero-copy .eyebrow':'homeGenre','.hero-copy h1':'homeHeroHtml','.hero-copy .description':'homeHeroDesc','.hero-buttons .primary':'homeExplore','.hero-buttons .hero-spotify':'streamSpotify','.hero-buttons .hero-youtube':'homeVisitYoutube','.hero-bottom span':'homeBottom','.hero-bottom .scroll':'homeScroll',
@@ -63,6 +170,7 @@ function register(el,kind,key){
 }
 function initLabels(){
  if(document.querySelector('.hero-word'))for(const [selector,key] of Object.entries(HOME))document.querySelectorAll(selector).forEach(el=>register(el,key==='searchPlaceholder'?'placeholder':HTML_KEYS.has(key)?'html':'text',key));
+ for(const [selector,key] of Object.entries(EXTRA_LABELS))document.querySelectorAll(selector).forEach(el=>register(el,EXTRA_HTML_KEYS.has(key)?'html':'text',key));
  for(const el of document.querySelectorAll('.ribbon-track span'))if(el.textContent==='THE SOUND OF GHUKASI')register(el,'text','homeRibbon');
  for(const el of document.querySelectorAll('[data-i18n],[data-i18n-html],[data-i18n-placeholder]'))originals.set(el,{html:el.innerHTML,text:el.textContent,placeholder:el.getAttribute('placeholder')});
  for(const el of document.querySelectorAll('.release-tile small,.track small,.song small'))originals.set(el,{text:el.textContent});
@@ -86,12 +194,12 @@ function updateDynamic(){
    if(!meta)continue;
    const src=originals.get(meta)?.text??meta.textContent;
    if(lang==='en'){meta.textContent=src;continue;}
-   meta.textContent=src.replace(/\bSingle\b/gi,word('single','Single')).replace(/\bAlbum track\b/gi,word('albumTrack','Album track')).replace(/\bAlbum\b/gi,word('albumTrack','Album track'));
+   meta.textContent=src.replace(/\bSingle\b/gi,word('single','Single')).replace(/\bAlbum track\b/gi,word('albumTrack','Album track')).replace(/\bAlbum\b/gi,word('albumTrack','Album track')).replace(/\bNEW\b/g,word('newRelease','NEW'));
  }
 }
 const langsHtml=AVAILABLE.map(([id,flag,,label])=>'<button type="button" role="option" aria-selected="false" data-lang="'+id+'"><span class="flag">'+flag+'</span><span class="language-label">'+label+'</span></button>').join('');
 function addPicker(){
- const header=document.querySelector('.header-right');if(!header||header.querySelector('.lang-control'))return;
+ const header=document.querySelector('.header-right')||document.querySelector('.header');if(!header||header.querySelector('.lang-control'))return;
  const el=document.createElement('div');el.className='lang-control';el.innerHTML='<button class="lang-current" type="button" aria-label="Change website language" aria-expanded="false" aria-haspopup="listbox"><span class="flag">🇺🇸</span><span class="short">EN</span><span class="chevron">⌄</span></button><div class="lang-options" role="listbox" aria-label="Choose language" hidden>'+langsHtml+'</div>';
  const mobile=header.querySelector('.mobile-menu');if(mobile)header.insertBefore(el,mobile);else header.appendChild(el);
  const trigger=el.querySelector('.lang-current'),options=el.querySelector('.lang-options');
@@ -108,7 +216,7 @@ function selectLanguage(code,save=true){
  for(const el of document.querySelectorAll('[data-i18n],[data-i18n-html],[data-i18n-placeholder]')){
   const original=originals.get(el);if(!original)continue;
   const html=el.getAttribute('data-i18n-html'),place=el.getAttribute('data-i18n-placeholder'),key=html??place??el.getAttribute('data-i18n');
-  const newValue=code==='en'?null:value(key);
+  const newValue=code==='en'?(TEXT.en?.[key]??null):value(key);
   if(place)el.setAttribute('placeholder',newValue??original.placeholder??'');
   else if(html)el.innerHTML=newValue??original.html;
   else el.textContent=newValue??original.text;
