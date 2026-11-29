@@ -24,8 +24,93 @@ body:has(#gh-music-dock.show)>#gh-float-top{
  #gh-float-top{right:13px!important;width:48px!important;height:48px!important;font-size:26px!important}
 }
 @media(prefers-reduced-motion:reduce){#gh-float-top{transition:none!important}}
+</style><style id="gh-intro-loader-style">
+/* Original GHUKASI NEXT-style loading screen, restored for the main homepage. */
+#gh-intro-loader{position:fixed;inset:0;z-index:2147483500;background:#080c0c;color:#f4f5f2;display:grid;place-items:center;opacity:1;visibility:visible;pointer-events:auto;transition:opacity .65s cubic-bezier(.22,1,.36,1),visibility .65s}
+#gh-intro-loader.gh-intro-out{opacity:0;visibility:hidden;pointer-events:none}
+#gh-intro-loader .gh-load-content{width:min(74vw,460px);text-align:center}
+#gh-intro-loader .gh-load-mark{font:900 clamp(38px,8vw,85px)/1 'Archivo Black',sans-serif;letter-spacing:-.075em}
+#gh-intro-loader .gh-load-mark span{color:#d8ff54}
+#gh-intro-loader .gh-load-line{height:2px;background:#303b38;margin:24px 0 10px;overflow:hidden}
+#gh-intro-loader .gh-load-line i{display:block;height:100%;width:100%;background:#d8ff54;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+#gh-intro-loader .gh-load-meta{display:flex;justify-content:space-between;gap:14px;color:#9daea5;font:700 11px 'Space Grotesk',sans-serif;letter-spacing:.16em}
+@media(max-width:480px){#gh-intro-loader .gh-load-meta{font-size:9px;letter-spacing:.10em}}
+@media(prefers-reduced-motion:reduce){#gh-intro-loader{display:none!important}}
+</style>
+<style id="gh-music-effects-style">
+/* The same repeatable fog-to-focus reveal as the GHUKASI homepage and artist biography. */
+html.gh-music-motion .gh-music-reveal{
+ opacity:0!important;
+ transform:translate3d(0,58px,0) scale(.975)!important;
+ filter:blur(12px)!important;
+ transition:
+  opacity .95s cubic-bezier(.19,1,.22,1),
+  transform 1.12s cubic-bezier(.19,1,.22,1),
+  filter 1.02s cubic-bezier(.19,1,.22,1)!important;
+ will-change:opacity,transform,filter;
+}
+html.gh-music-motion .gh-music-reveal.gh-music-in{
+ opacity:1!important;transform:translate3d(0,0,0) scale(1)!important;filter:blur(0)!important;
+}
+html.gh-music-motion .sub-hero h1.gh-music-reveal,
+html.gh-music-motion .discography-page .page-title.gh-music-reveal{
+ opacity:0!important;
+ transform:translate3d(0,78px,0) scale(.945)!important;
+ filter:blur(20px)!important;
+ transition:
+  opacity 1.05s cubic-bezier(.19,1,.22,1),
+  transform 1.2s cubic-bezier(.19,1,.22,1),
+  filter 1.12s cubic-bezier(.19,1,.22,1)!important;
+}
+html.gh-music-motion .sub-hero h1.gh-music-reveal.gh-music-in,
+html.gh-music-motion .discography-page .page-title.gh-music-reveal.gh-music-in{
+ opacity:1!important;transform:translate3d(0,0,0) scale(1)!important;filter:blur(0)!important;
+}
+html.gh-music-motion #all-tracks .gh-song-wrap.gh-music-reveal{
+ transition-delay:0ms!important;
+}
+@media(prefers-reduced-motion:reduce){
+ html.gh-music-motion .gh-music-reveal,
+ html.gh-music-motion .gh-music-reveal.gh-music-in,
+ html.gh-music-motion .sub-hero h1.gh-music-reveal,
+ html.gh-music-motion .discography-page .page-title.gh-music-reveal{
+  opacity:1!important;filter:none!important;transform:none!important;transition:none!important;
+ }
+}
 </style></head>
-<body><a id="gh-float-top" href="#gh-preview-top" aria-label="Наверх / Back to top" title="Наверх">↑</a><span id="gh-preview-top" aria-hidden="true"></span>
+<body class="gh-music-page"><div id="gh-intro-loader" aria-hidden="true"><div class="gh-load-content"><div class="gh-load-mark">GHUK<span>A</span>SI</div><div class="gh-load-line"><i></i></div><div class="gh-load-meta"><span>EXPERIENCE LOADING</span><span id="gh-load-percent">0%</span></div></div></div>
+<script id="gh-intro-loader-script">
+(function(){
+  'use strict';
+  var el=document.getElementById('gh-intro-loader');
+  if(!el)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return;}
+  var bar=el.querySelector('.gh-load-line i');
+  var percent=document.getElementById('gh-load-percent');
+  var start=performance.now(),ended=false;
+  function tick(now){
+    if(ended)return;
+    var value=Math.min(92,Math.round((now-start)/12));
+    bar.style.transform='scaleX('+(value/100)+')';
+    percent.textContent=value+'%';
+    if(value<92)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  function finish(){
+    if(ended)return;
+    ended=true;
+    bar.style.transform='scaleX(1)';
+    percent.textContent='100%';
+    setTimeout(function(){
+      el.classList.add('gh-intro-out');
+      setTimeout(function(){el.remove()},750);
+    },320);
+  }
+  if(document.readyState==='complete')setTimeout(finish,900);
+  else window.addEventListener('load',function(){setTimeout(finish,Math.max(0,800-(performance.now()-start)))},{once:true});
+  setTimeout(finish,1800);
+})();
+</script><a id="gh-float-top" href="#gh-preview-top" aria-label="Наверх / Back to top" title="Наверх">↑</a><span id="gh-preview-top" aria-hidden="true"></span>
 <header class="header"><a class="logo" href="https://ghukasi.github.io/" aria-label="GHUKASI home">GHUK<span class="logo-o">A</span>SI</a><nav aria-label="Main navigation"><a href="https://ghukasi.github.io/#music" data-i18n="navReleases">RELEASES</a><a href="https://ghukasi.github.io/#catalog" data-i18n="navCatalog">ALL MUSIC</a><a href="https://ghukasi.github.io/artist/" data-i18n="navArtist">THE ARTIST</a><a href="https://ghukasi.github.io/#video" data-i18n="navVideos">WATCH</a></nav><div class="header-right"><a class="header-youtube" href="https://www.youtube.com/channel/UCEKyHcWGafzu1ec08nU2Ppw" target="_blank" rel="noopener noreferrer" aria-label="GHUKASI on YouTube"><span aria-hidden="true">▶</span><span class="header-youtube-label">YOUTUBE</span></a><a class="header-cta" href="https://open.spotify.com/artist/4vx3ca1O8XIwfsjQe1ZlTK" target="_blank" rel="noopener noreferrer" data-i18n="navListen">LISTEN NOW ↗</a><details class="mobile-menu"><summary data-i18n="menu">MENU ☰</summary><div class="mobile-panel"><a href="https://ghukasi.github.io/" data-i18n="navHome">HOME</a><a href="https://ghukasi.github.io/artist/" data-i18n="navArtist">THE ARTIST</a><a href="https://ghukasi.github.io/#video" data-i18n="navVideos">WATCH</a></div></details></div></header>
 <main>
 <section class="sub-hero"><div class="content-wrap"><div class="breadcrumb"><a href="https://ghukasi.github.io/" data-i18n="navHome">HOME</a> / <span data-i18n="navCatalog">ALL MUSIC</span></div><div class="split"><div class="copy"><span class="section-tag" data-i18n="musicEyebrow">OFFICIAL DISCOGRAPHY / GHUKASI</span><h1 data-i18n-html="musicTitle">THE<br><em>MUSIC</em></h1><p class="desc" data-i18n="musicIntro">Explore all 111 GHUKASI songs together, with direct links to listen to each release.</p><div class="sub-meta"><span>111 <span data-i18n="tracks">TRACKS</span></span><i aria-hidden="true"></i><span>GHUKASI</span><i aria-hidden="true"></i><span>DEEP HOUSE · EDM</span></div><div class="action-row"><a class="btn primary" href="#all-releases" data-i18n="musicExplore">EXPLORE 111 TRACKS ↘</a><a class="btn ghost" href="https://open.spotify.com/artist/4vx3ca1O8XIwfsjQe1ZlTK" target="_blank" rel="noopener noreferrer" data-i18n="streamSpotify">STREAM ON SPOTIFY ↗</a><a class="btn ghost" href="https://ghukasi.github.io/dreams/">DREAMS ALBUM ↗</a></div></div><div class="hero-artwork artist"><img src="https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/0f/7b/18/0f7b180c-9f27-109a-a3fd-aca00919376b/ami-identity-3638d55d2e400cbe93e1321c8c699f6a-2025-12-02T06-07-00.214Z_cropped.png/1000x1000bb.png" width="500" height="500" alt="GHUKASI official artist graphic"></div></div></div></section>
@@ -177,4 +262,45 @@ for(const b of buttons)b.addEventListener('click',()=>{kind=b.dataset.kind;for(c
 more.addEventListener('click',()=>{limit+=step;render();});
 filter();
 })();</script>
+<script id="gh-music-effects-script">
+/* Homepage-style mist entrance, re-armed whenever a block returns below the viewport. */
+(function(){
+ 'use strict';
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var selector=[
+  '.sub-hero .breadcrumb','.sub-hero .copy .section-tag',
+  '.sub-hero .copy h1','.sub-hero .copy .desc',
+  '.sub-hero .copy .sub-meta','.sub-hero .copy .action-row',
+  '.sub-hero .hero-artwork',
+  '.discography-page .section-tag','.discography-page .page-title',
+  '.discography-page .page-desc','.discography-page .controls',
+  '.discography-page .count','.discography-page .more-wrap',
+  '.discography-page .notes','.page-footer .huge'
+ ].join(',');
+ function start(){
+  var targets=Array.prototype.slice.call(document.querySelectorAll(selector));
+  // Cards are wrapped by the existing preview player after DOM parsing; never alter the catalog.
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#all-tracks .gh-song-wrap'));
+  if(!cards.length)cards=Array.prototype.slice.call(document.querySelectorAll('#all-tracks .song'));
+  targets=targets.concat(cards);
+  targets.forEach(function(el){el.classList.add('gh-music-reveal')});
+  if(!('IntersectionObserver' in window)){
+   targets.forEach(function(el){el.classList.add('gh-music-in')});return;
+  }
+  document.documentElement.classList.add('gh-music-motion');
+  var observer=new IntersectionObserver(function(entries){
+   entries.forEach(function(entry){
+    if(entry.isIntersecting){
+     entry.target.classList.add('gh-music-in');
+    }else if(entry.boundingClientRect.top>window.innerHeight*.72){
+     entry.target.classList.remove('gh-music-in');
+    }
+   });
+  },{threshold:0,rootMargin:'0px 0px -19% 0px'});
+  targets.forEach(function(el){observer.observe(el)});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
+ else start();
+})();
+</script>
 </body></html>
