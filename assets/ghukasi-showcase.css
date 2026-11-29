@@ -509,3 +509,53 @@ body:has(#gh-music-dock.show) a.gh-back-to-top{
     clip-path:none!important;transition:none!important;
   }
 }
+
+/* GHUKASI compact socials v2: small elegant buttons, same six original social links. */
+.footer .footer-top.gh-social-footer>.linkset{
+  width:100%!important;max-width:1240px!important;margin:4px 0 0!important;
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:10px!important;
+}
+.footer .footer-top.gh-social-footer>.linkset>a.gh-service-link{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  gap:9px!important;min-width:0!important;min-height:58px!important;height:auto!important;
+  padding:9px 10px!important;border-radius:11px!important;
+  border:1px solid #504b60!important;background:linear-gradient(120deg,#201e29,#15141b)!important;
+  box-shadow:none!important;font-size:12px!important;line-height:1.2!important;
+  letter-spacing:.012em!important;font-weight:800!important;white-space:nowrap!important;
+}
+.footer .footer-top.gh-social-footer>.linkset>a.gh-service-link:hover,
+.footer .footer-top.gh-social-footer>.linkset>a.gh-service-link:focus-visible{
+  background:#272532!important;border-color:#a8bd77!important;
+  transform:translateY(-2px)!important;box-shadow:0 8px 18px #0005!important;
+}
+.footer .footer-top.gh-social-footer .gh-service-icon{
+  flex:0 0 35px!important;width:35px!important;height:35px!important;
+  border-radius:9px!important;box-shadow:0 4px 11px #0004!important;
+}
+.footer .footer-top.gh-social-footer .gh-service-icon svg{width:21px!important;height:21px!important}
+.footer .footer-top.gh-social-footer .gh-service-name{
+  flex:1 1 auto!important;min-width:0!important;font-size:12px!important;
+  font-weight:800!important;letter-spacing:.015em!important;white-space:nowrap!important;
+}
+.footer .footer-top.gh-social-footer .gh-service-arrow{
+  flex:0 0 auto!important;font-size:13px!important;color:#a4b991!important;
+}
+@media(max-width:1320px){
+ .footer .footer-top.gh-social-footer>.linkset{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:870px!important;
+ }
+}
+@media(max-width:640px){
+ .footer .footer-top.gh-social-footer>.linkset{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:100%!important;gap:8px!important;
+ }
+ .footer .footer-top.gh-social-footer>.linkset>a.gh-service-link{
+  min-height:53px!important;padding:8px 9px!important;gap:8px!important;border-radius:10px!important;
+ }
+ .footer .footer-top.gh-social-footer .gh-service-icon{
+  flex-basis:31px!important;width:31px!important;height:31px!important;border-radius:8px!important;
+ }
+ .footer .footer-top.gh-social-footer .gh-service-icon svg{width:18px!important;height:18px!important}
+ .footer .footer-top.gh-social-footer .gh-service-name{font-size:11px!important}
+ .footer .footer-top.gh-social-footer .gh-service-arrow{font-size:12px!important}
+}
