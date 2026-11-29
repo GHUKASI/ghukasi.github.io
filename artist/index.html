@@ -32,8 +32,97 @@ body:has(#gh-music-dock.show)>#gh-float-top{
  #gh-float-top{right:13px!important;width:48px!important;height:48px!important;font-size:26px!important}
 }
 @media(prefers-reduced-motion:reduce){#gh-float-top{transition:none!important}}
+</style><style id="gh-intro-loader-style">
+/* Original GHUKASI NEXT-style loading screen, restored for the main homepage. */
+#gh-intro-loader{position:fixed;inset:0;z-index:2147483500;background:#080c0c;color:#f4f5f2;display:grid;place-items:center;opacity:1;visibility:visible;pointer-events:auto;transition:opacity .65s cubic-bezier(.22,1,.36,1),visibility .65s}
+#gh-intro-loader.gh-intro-out{opacity:0;visibility:hidden;pointer-events:none}
+#gh-intro-loader .gh-load-content{width:min(74vw,460px);text-align:center}
+#gh-intro-loader .gh-load-mark{font:900 clamp(38px,8vw,85px)/1 'Archivo Black',sans-serif;letter-spacing:-.075em}
+#gh-intro-loader .gh-load-mark span{color:#d8ff54}
+#gh-intro-loader .gh-load-line{height:2px;background:#303b38;margin:24px 0 10px;overflow:hidden}
+#gh-intro-loader .gh-load-line i{display:block;height:100%;width:100%;background:#d8ff54;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+#gh-intro-loader .gh-load-meta{display:flex;justify-content:space-between;gap:14px;color:#9daea5;font:700 11px 'Space Grotesk',sans-serif;letter-spacing:.16em}
+@media(max-width:480px){#gh-intro-loader .gh-load-meta{font-size:9px;letter-spacing:.10em}}
+@media(prefers-reduced-motion:reduce){#gh-intro-loader{display:none!important}}
+</style>
+<style id="gh-artist-effects-style">
+/* Same mist-to-sharp motion as the GHUKASI home page. Page structure is unchanged. */
+html.gh-artist-motion .gh-artist-reveal{
+ opacity:0;
+ transform:translate3d(0,58px,0) scale(.975);
+ filter:blur(12px);
+ transition:
+   opacity .95s cubic-bezier(.19,1,.22,1),
+   transform 1.12s cubic-bezier(.19,1,.22,1),
+   filter 1.02s cubic-bezier(.19,1,.22,1);
+ will-change:opacity,transform,filter;
+}
+html.gh-artist-motion .gh-artist-reveal.gh-artist-in{
+ opacity:1;
+ transform:translate3d(0,0,0) scale(1);
+ filter:blur(0);
+}
+html.gh-artist-motion .sub-hero h1.gh-artist-reveal,
+html.gh-artist-motion .sub-section h2.gh-artist-reveal{
+ transform:translate3d(0,78px,0) scale(.945);
+ filter:blur(20px);
+ transition:opacity 1.05s cubic-bezier(.19,1,.22,1),
+            transform 1.2s cubic-bezier(.19,1,.22,1),
+            filter 1.12s cubic-bezier(.19,1,.22,1);
+}
+html.gh-artist-motion .sub-hero h1.gh-artist-reveal.gh-artist-in,
+html.gh-artist-motion .sub-section h2.gh-artist-reveal.gh-artist-in{
+ opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0);
+}
+html.gh-artist-motion .official-visual.gh-artist-reveal:nth-child(2),
+html.gh-artist-motion .bands a.gh-artist-reveal:nth-child(2n){
+ transition-delay:70ms;
+}
+html.gh-artist-motion .official-visual.gh-artist-reveal:nth-child(3),
+html.gh-artist-motion .bands a.gh-artist-reveal:nth-child(3n){
+ transition-delay:130ms;
+}
+@media(prefers-reduced-motion:reduce){
+ html.gh-artist-motion .gh-artist-reveal,
+ html.gh-artist-motion .gh-artist-reveal.gh-artist-in{
+  opacity:1!important;transform:none!important;
+  filter:none!important;transition:none!important;
+ }
+}
 </style></head>
-<body><a id="gh-float-top" href="#gh-preview-top" aria-label="Наверх / Back to top" title="Наверх">↑</a><span id="gh-preview-top" aria-hidden="true"></span><header class="header"><a class="logo" href="https://ghukasi.github.io/" aria-label="GHUKASI home">GHUK<span class="logo-o">A</span>SI</a><nav aria-label="Main navigation"><a href="https://ghukasi.github.io/#music" data-i18n="navReleases">RELEASES</a><a href="https://ghukasi.github.io/music/" data-i18n="navCatalog">ALL MUSIC</a><a href="https://ghukasi.github.io/artist/" data-i18n="navArtist">THE ARTIST</a><a href="https://ghukasi.github.io/#video" data-i18n="navVideos">WATCH</a></nav><div class="header-right"><a class="header-youtube" href="https://www.youtube.com/channel/UCEKyHcWGafzu1ec08nU2Ppw" target="_blank" rel="noopener noreferrer" aria-label="GHUKASI on YouTube"><span aria-hidden="true">▶</span><span class="header-youtube-label">YOUTUBE</span></a><a class="header-cta" href="https://open.spotify.com/artist/4vx3ca1O8XIwfsjQe1ZlTK" target="_blank" rel="noopener noreferrer" data-i18n="navListen">LISTEN NOW ↗</a><details class="mobile-menu"><summary data-i18n="menu">MENU ☰</summary><div class="mobile-panel"><a href="https://ghukasi.github.io/" data-i18n="navHome">HOME</a><a href="https://ghukasi.github.io/music/" data-i18n="navCatalog">ALL MUSIC</a><a href="https://ghukasi.github.io/#video" data-i18n="navVideos">WATCH</a></div></details></div></header>
+<body class="gh-artist-page"><div id="gh-intro-loader" aria-hidden="true"><div class="gh-load-content"><div class="gh-load-mark">GHUK<span>A</span>SI</div><div class="gh-load-line"><i></i></div><div class="gh-load-meta"><span>EXPERIENCE LOADING</span><span id="gh-load-percent">0%</span></div></div></div>
+<script id="gh-intro-loader-script">
+(function(){
+  'use strict';
+  var el=document.getElementById('gh-intro-loader');
+  if(!el)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return;}
+  var bar=el.querySelector('.gh-load-line i');
+  var percent=document.getElementById('gh-load-percent');
+  var start=performance.now(),ended=false;
+  function tick(now){
+    if(ended)return;
+    var value=Math.min(92,Math.round((now-start)/12));
+    bar.style.transform='scaleX('+(value/100)+')';
+    percent.textContent=value+'%';
+    if(value<92)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  function finish(){
+    if(ended)return;
+    ended=true;
+    bar.style.transform='scaleX(1)';
+    percent.textContent='100%';
+    setTimeout(function(){
+      el.classList.add('gh-intro-out');
+      setTimeout(function(){el.remove()},750);
+    },320);
+  }
+  if(document.readyState==='complete')setTimeout(finish,900);
+  else window.addEventListener('load',function(){setTimeout(finish,Math.max(0,800-(performance.now()-start)))},{once:true});
+  setTimeout(finish,1800);
+})();
+</script><a id="gh-float-top" href="#gh-preview-top" aria-label="Наверх / Back to top" title="Наверх">↑</a><span id="gh-preview-top" aria-hidden="true"></span><header class="header"><a class="logo" href="https://ghukasi.github.io/" aria-label="GHUKASI home">GHUK<span class="logo-o">A</span>SI</a><nav aria-label="Main navigation"><a href="https://ghukasi.github.io/#music" data-i18n="navReleases">RELEASES</a><a href="https://ghukasi.github.io/music/" data-i18n="navCatalog">ALL MUSIC</a><a href="https://ghukasi.github.io/artist/" data-i18n="navArtist">THE ARTIST</a><a href="https://ghukasi.github.io/#video" data-i18n="navVideos">WATCH</a></nav><div class="header-right"><a class="header-youtube" href="https://www.youtube.com/channel/UCEKyHcWGafzu1ec08nU2Ppw" target="_blank" rel="noopener noreferrer" aria-label="GHUKASI on YouTube"><span aria-hidden="true">▶</span><span class="header-youtube-label">YOUTUBE</span></a><a class="header-cta" href="https://open.spotify.com/artist/4vx3ca1O8XIwfsjQe1ZlTK" target="_blank" rel="noopener noreferrer" data-i18n="navListen">LISTEN NOW ↗</a><details class="mobile-menu"><summary data-i18n="menu">MENU ☰</summary><div class="mobile-panel"><a href="https://ghukasi.github.io/" data-i18n="navHome">HOME</a><a href="https://ghukasi.github.io/music/" data-i18n="navCatalog">ALL MUSIC</a><a href="https://ghukasi.github.io/#video" data-i18n="navVideos">WATCH</a></div></details></div></header>
 <main>
 <section class="sub-hero"><div class="content-wrap"><div class="breadcrumb"><a href="https://ghukasi.github.io/" data-i18n="navHome">HOME</a> / <span data-i18n="navArtist">THE ARTIST</span></div><div class="split"><div class="copy"><span class="section-tag" data-i18n="bioEyebrow">THE ARTIST / DENIS GHUKASYAN</span><h1 data-i18n-html="bioHeroTitle">BEHIND<br>THE <em>SOUND</em></h1><p class="desc" data-i18n="bioHeroDesc">Meet Denis Ghukasyan — GHUKASI, an independent electronic music artist exploring the connection between melody, bass and emotion.</p><div class="sub-meta"><span>DENIS GHUKASYAN</span><i aria-hidden="true"></i><span>ДЕНИС ГУКАСЯН</span><i aria-hidden="true"></i><span>GHUKASI</span></div><div class="action-row"><a class="btn primary" href="#story" data-i18n="bioRead">READ THE STORY ↘</a><a class="btn ghost" href="https://open.spotify.com/artist/4vx3ca1O8XIwfsjQe1ZlTK" target="_blank" rel="noopener noreferrer" data-i18n="streamSpotify">STREAM ON SPOTIFY ↗</a></div></div><div class="hero-artwork portrait"><a class="portrait-link" href="https://ghukasi.github.io/assets/ghukasi-portrait.jpg" target="_blank" rel="noopener noreferrer" aria-label="View GHUKASI artist portrait"><img src="https://ghukasi.github.io/assets/ghukasi-portrait.jpg" alt="Stylized portrait of GHUKASI (Denis Ghukasyan)" width="900" height="1613" fetchpriority="high" decoding="async"></a></div></div></div></section>
 <section class="sub-section" id="story"><div class="content-wrap"><span class="section-tag" data-i18n="bioStoryTag">01 / THE STORY</span><h2 data-i18n-html="bioStoryTitle">MADE OF<br><em>MUSIC</em></h2><div class="bio-grid"><article><h3 data-i18n="bioAboutTitle">The musician behind GHUKASI</h3><p data-i18n="bioParaOne">Denis Ghukasyan (Денис Гукасян; also listed as Ghukasyan Denis / Гукасян Денис) makes and releases electronic music as GHUKASI. He is an independent electronic music artist working across Deep House, Tech House, EDM and Dance.</p><p data-i18n="bioParaTwo">His sound combines deep bass, atmospheric melodies, energetic dance rhythms and memorable vocal hooks. Each track brings together melodic feeling and club energy.</p><p data-i18n="bioParaThree">His official catalog includes the DREAMS album and singles such as Fell in Love, Adrenaline, In the Sound and Fly Away. The music is available through official streaming platforms.</p><p><a href="https://ghukasi.github.io/dreams/" class="btn ghost" aria-label="GHUKASI DREAMS album tracklist">DREAMS ALBUM / 11 TRACKS ↗</a></p><p><a class="btn primary" href="https://ghukasi.github.io/music/" data-i18n="bioAllMusic">EXPLORE ALL 111 TRACKS ↗</a></p></article><aside class="bio-identity-card"><span class="card-tag" data-i18n="bioIdentityTag">ARTIST IDENTITY / GHUKASI</span><p class="name">DENIS<br>GHUKASYAN</p><p data-i18n="bioIdentityText">A musician's name, a distinct electronic sound, and one official home for music, artwork and artist information.</p><a class="cta" href="https://musicbrainz.org/artist/05845eb8-4eb3-48a9-b3b4-3710c49d2fec" target="_blank" rel="noopener noreferrer" data-i18n="bioMusicBrainz">OFFICIAL MUSICBRAINZ PROFILE ↗</a></aside></div><div class="facts-strip"><div><span data-i18n="bioFactArtist">ARTIST NAME</span><strong>GHUKASI</strong></div><div><span data-i18n="bioFactReal">REAL NAME</span><strong>Denis Ghukasyan</strong></div><div><span data-i18n="bioFactGenre">GENRES</span><strong>Deep House · EDM · Dance</strong></div></div></div></section>
@@ -47,4 +136,42 @@ body:has(#gh-music-dock.show)>#gh-float-top{
 <section class="sub-section" style="background:#101017" id="visuals"><div class="content-wrap"><span class="section-tag" data-i18n="bioVisualTag">02 / VISUAL WORLD</span><h2 data-i18n-html="bioVisualTitle">THE ART<br>OF <em>GHUKASI</em></h2><p class="description" data-i18n="bioVisualIntro">Official artist and music visuals from GHUKASI's public streaming and social profiles.</p><div class="official-visuals"><a class="official-visual" href="https://music.apple.com/us/artist/ghukasi/1852157042" target="_blank" rel="noopener noreferrer"><img src="https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/0f/7b/18/0f7b180c-9f27-109a-a3fd-aca00919376b/ami-identity-3638d55d2e400cbe93e1321c8c699f6a-2025-12-02T06-07-00.214Z_cropped.png/1000x1000bb.png" loading="lazy" alt="GHUKASI official Apple Music artist image"><span class="card-info"><span>APPLE MUSIC<small data-i18n="bioVisualProfile">Official artist image</small></span><span>↗</span></span></a><a class="official-visual" href="https://www.youtube.com/channel/UCEKyHcWGafzu1ec08nU2Ppw" target="_blank" rel="noopener noreferrer"><img src="https://yt3.googleusercontent.com/LRvwkYbaN_E2zhhYgUoLwrKrEs8uc87mQyJNNxYJgJ6V3pkX6jCQdKR7KXG0-kPV-P1BpwxDTw=w2560-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj" loading="lazy" alt="GHUKASI official YouTube channel banner"><span class="card-info"><span>YOUTUBE<small data-i18n="bioVisualChannel">Official channel image</small></span><span>↗</span></span></a><a class="official-visual" href="https://music.apple.com/us/album/dreams/1869832022" target="_blank" rel="noopener noreferrer"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7e/2d/8e/7e2d8eeb-3a7a-3086-c8b0-652e4b185c83/artwork.jpg/600x600bb.jpg" loading="lazy" alt="Official GHUKASI DREAMS release artwork"><span class="card-info"><span>DREAMS<small data-i18n="bioVisualAlbum">Official release artwork</small></span><span>↗</span></span></a></div><p class="official-visuals-note" data-i18n="bioVisualNote">These are verified profile and release visuals, not personal portrait photographs.</p></div></section>
 <section class="sub-section" id="connect"><div class="content-wrap"><span class="section-tag" data-i18n="bioConnectTag">03 / OFFICIAL CHANNELS</span><h2 data-i18n-html="bioConnectTitle">STAY<br><em>CONNECTED</em></h2><p class="description" data-i18n="bioConnectDesc">Follow GHUKASI and explore official releases, artist profiles and videos.</p><div class="bands"><a href="https://open.spotify.com/artist/4vx3ca1O8XIwfsjQe1ZlTK" target="_blank" rel="noopener noreferrer">SPOTIFY ↗</a><a href="https://music.apple.com/us/artist/ghukasi/1852157042" target="_blank" rel="noopener noreferrer">APPLE MUSIC ↗</a><a href="https://www.youtube.com/channel/UCEKyHcWGafzu1ec08nU2Ppw" target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a><a href="https://www.tiktok.com/@ghukasi" target="_blank" rel="noopener noreferrer">TIKTOK ↗</a><a href="https://www.instagram.com/ghukasi_/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a><a href="https://www.facebook.com/denis.ghukasyan/" target="_blank" rel="noopener noreferrer">FACEBOOK ↗</a><a href="https://musicbrainz.org/artist/05845eb8-4eb3-48a9-b3b4-3710c49d2fec" target="_blank" rel="noopener noreferrer">MUSICBRAINZ ↗</a></div></div></section>
 </main><footer class="page-footer"><div class="content-wrap"><div class="footline"><span data-i18n="footerTag">GHUKASI · INDEPENDENT ELECTRONIC ARTIST</span><a href="https://ghukasi.github.io/" data-i18n="backHome">BACK TO HOME ↗</a><a href="https://ghukasi.github.io/music/" data-i18n="navCatalog">ALL MUSIC</a></div><div class="huge" aria-hidden="true">GHUK<span>A</span>SI</div></div></footer>
+<script id="gh-artist-effects-script">
+/* Replays the home page's fog reveal each time the visitor scrolls back and down. */
+(function(){
+  'use strict';
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce)return;
+  var selector=[
+    '.sub-hero .breadcrumb','.sub-hero .copy .section-tag',
+    '.sub-hero .copy h1','.sub-hero .copy .desc',
+    '.sub-hero .copy .sub-meta','.sub-hero .copy .action-row',
+    '.sub-hero .hero-artwork',
+    '#story .section-tag','#story h2','#story .bio-grid article',
+    '#story .bio-grid aside','#story .facts-strip',
+    '#professional-background .artist-career-note',
+    '#visuals .section-tag','#visuals h2','#visuals .description',
+    '#visuals .official-visual','#visuals .official-visuals-note',
+    '#connect .section-tag','#connect h2','#connect .description',
+    '#connect .bands a','.page-footer .huge'
+  ].join(',');
+  var targets=Array.prototype.slice.call(document.querySelectorAll(selector));
+  targets.forEach(function(el){el.classList.add('gh-artist-reveal')});
+  if(!('IntersectionObserver' in window)){
+    targets.forEach(function(el){el.classList.add('gh-artist-in')});return;
+  }
+  document.documentElement.classList.add('gh-artist-motion');
+  var observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('gh-artist-in');
+      }else if(entry.boundingClientRect.top>window.innerHeight*.72){
+        // Restore the fog only once the element is back below the viewport.
+        entry.target.classList.remove('gh-artist-in');
+      }
+    });
+  },{threshold:0,rootMargin:'0px 0px -19% 0px'});
+  targets.forEach(function(el){observer.observe(el)});
+})();
+</script>
 </body></html>
