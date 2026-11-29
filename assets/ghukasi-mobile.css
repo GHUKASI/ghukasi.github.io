@@ -1,0 +1,188 @@
+/* GHUKASI 2026 mobile rebuild. Loaded last after the page's own inline styles.
+   All existing content, player, catalog, navigation, and multilingual UI are kept. */
+html,body{max-width:100%;overflow-x:clip}
+img,svg{max-width:100%}
+@media(max-width:900px){
+  .content-wrap,.album-shell{width:100%;max-width:100%!important;padding-inline:clamp(16px,4vw,30px)!important}
+  .header{height:66px!important;min-height:66px!important;padding:0 15px!important;gap:8px!important;
+   display:flex!important;align-items:center!important;justify-content:space-between!important}
+  .header .logo{font-size:clamp(20px,5.5vw,25px)!important;flex-shrink:0;line-height:1!important}
+  .header nav{display:none!important}
+  .header-right{margin-left:auto;min-width:0;gap:6px!important;display:flex!important;align-items:center!important}
+  .header-youtube{min-width:38px;min-height:38px;padding:8px 10px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+  .header-youtube-label{display:none!important}
+  .header-cta{display:none!important}
+  .lang-control{display:flex!important;flex-shrink:0!important;z-index:120!important}
+  .lang-current{min-width:61px!important;height:39px;padding:6px!important;gap:3px!important}
+  .lang-current .flag{font-size:19px!important}
+  .lang-options{position:fixed!important;left:auto!important;right:12px!important;top:65px!important;bottom:auto!important;
+    width:min(240px,calc(100vw - 24px))!important;min-width:0!important;max-height:min(360px,68dvh)!important;
+    overflow-y:auto!important;z-index:9999!important;background:#141522!important;border:1px solid #4e5360!important;
+    box-shadow:0 22px 70px #000b!important}
+  .mobile-menu{display:block!important;position:relative;z-index:110}
+  .mobile-menu summary{padding:9px 5px!important;font-size:11px!important;white-space:nowrap}
+  .mobile-menu .mobile-panel{position:absolute!important;top:100%!important;right:0!important;left:auto!important;
+    width:min(300px,90vw)!important;max-width:calc(100vw - 24px)!important;min-width:0!important;
+    background:#171622f5!important;box-shadow:0 18px 48px #000b!important;
+    border:1px solid #555064!important;padding:14px!important;z-index:115!important;
+    flex-direction:column!important;gap:0!important}
+  .mobile-menu .mobile-panel a{display:block!important;padding:13px 9px!important;
+    font-size:12px!important;overflow-wrap:anywhere!important}
+  .sub-hero{min-height:0!important;padding:45px 0 65px!important;overflow:hidden!important}
+  .sub-hero .split{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}
+  .sub-hero .copy{min-width:0!important}
+  .sub-hero h1{font-size:clamp(50px,10vw,87px)!important;line-height:.97!important;letter-spacing:-.06em!important;
+    overflow-wrap:anywhere!important}
+  .sub-hero .desc{font-size:clamp(14px,3.4vw,17px)!important;line-height:1.65!important;max-width:100%!important}
+  .sub-hero .hero-artwork{width:min(82vw,350px)!important;min-width:0!important}
+  .sub-hero .action-row{gap:8px!important}
+  .sub-hero .action-row .btn{font-size:11px!important;padding:12px 13px!important;max-width:100%!important;white-space:normal!important}
+  .sub-hero .sub-meta{flex-wrap:wrap!important;gap:8px!important}
+  .sub-section{padding:65px 0!important}
+  .sub-section h2{font-size:clamp(43px,9.6vw,80px)!important;line-height:.98!important;
+    letter-spacing:-.065em!important;overflow-wrap:anywhere!important}
+  .bio-grid{grid-template-columns:1fr!important;gap:22px!important}
+  .bio-identity-card{min-width:0!important}
+  .facts-strip{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .facts-strip>div{min-width:0!important;overflow-wrap:anywhere!important}
+  .official-visuals{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+  .bands{display:flex!important;flex-wrap:wrap!important;gap:9px!important}
+  .bands a{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important}
+  .page-footer .huge{font-size:clamp(55px,17vw,140px)!important;letter-spacing:-.105em!important;white-space:nowrap}
+  .album-grid{grid-template-columns:minmax(0,1fr)!important;gap:35px!important}
+  .album-cover{width:min(78vw,420px)!important;max-width:100%!important;margin-inline:auto!important}
+  .album-hero .album-shell{padding-top:45px!important;padding-bottom:65px!important}
+  .album-title{font-size:clamp(60px,13vw,112px)!important;letter-spacing:-.09em!important;overflow-wrap:anywhere}
+  .album-actions{gap:9px!important}
+  .album-actions a{max-width:100%!important;white-space:normal!important}
+  .track-section{padding:65px 0!important}
+  .track-list .track{min-width:0!important}
+  .album-bottom{padding-block:55px!important}
+}
+@media(max-width:700px){
+  .hero{min-height:0!important;overflow:hidden!important}
+  .hero-topline{padding-top:25px!important;gap:8px!important}
+  .hero-topline span{font-size:9px!important}
+  .hero-word{width:100%;max-width:100%;font-size:18.7vw!important;white-space:nowrap!important;
+    letter-spacing:-.105em!important;margin:24px auto 12px!important}
+  .hero-body{display:flex!important;flex-direction:column!important;padding-top:8px!important;
+    padding-bottom:72px!important;gap:15px!important}
+  .hero-art{order:0!important;display:block!important;height:350px!important;width:100%!important;
+    max-width:100%!important;overflow:visible!important}
+  .hero-art .hero-cover.gh-portrait,
+  .hero-art .hero-cover.gh-portrait:hover{left:50%!important;top:10px!important;
+    width:min(61vw,270px)!important;height:320px!important;max-height:320px!important;
+    transform:translateX(-44%) rotate(-4deg)!important;border-radius:13px!important;
+    box-shadow:0 20px 48px #000b!important}
+  .hero-art .hero-cover.gh-portrait img{width:100%!important;height:100%!important;object-position:center 27%!important}
+  .hero-art .hero-label{right:6%!important;bottom:8%!important;padding:10px!important;font-size:9px!important}
+  .hero-copy{order:1!important;padding-top:0!important;width:100%!important;min-width:0!important}
+  .hero-copy h1{font-size:clamp(42px,10vw,74px)!important;line-height:.96!important;
+    letter-spacing:-.067em!important;overflow-wrap:anywhere!important}
+  .hero-copy .description{font-size:14px!important;line-height:1.7!important}
+  .hero-buttons{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+  .hero-buttons .btn{min-width:0;flex:1 1 145px;max-width:100%;font-size:10px!important;
+    padding:11px 12px!important;white-space:normal!important}
+  .hero-bottom{padding-bottom:22px!important}
+  .gh-hero-equalizer{height:43px!important;bottom:7px!important;opacity:.55!important}
+  .sound-ribbon .ribbon-track{font-size:10px!important;letter-spacing:.07em!important}
+  .watch{padding:65px 0!important}
+  .watch-card{display:flex!important;flex-direction:column!important;overflow:hidden!important}
+  .watch-copy{width:100%!important;padding:28px 20px!important;min-width:0!important}
+  .watch-copy h2{font-size:clamp(42px,11vw,65px)!important;line-height:.95!important}
+  .watch-card .visual{min-height:160px!important;width:100%!important}
+  .releases.gh-merged-music{padding:65px 0 75px!important}
+  .gh-merged-head{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+  .gh-merged-head h2{font-size:clamp(46px,10.5vw,72px)!important;line-height:.91!important;overflow-wrap:anywhere}
+  .gh-merged-world{font-size:clamp(20px,6vw,30px)!important}
+  .gh-merged-intro{min-width:0!important;width:100%!important}
+  .gh-catalog-shell .controls{gap:9px!important;padding:12px!important;min-width:0!important}
+  .gh-catalog-shell .controls #search{min-width:0!important;width:100%!important;max-width:100%!important}
+  .gh-catalog-shell .controls .filters{width:100%!important;gap:5px!important}
+  .gh-catalog-shell .controls .filters button{flex:1 1 auto;min-width:0;white-space:normal!important;font-size:9px!important}
+  .gh-catalog-shell .trackgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  .gh-catalog-shell .gh-track-wrap{min-width:0!important}
+  .gh-catalog-shell .gh-track-wrap>.track{padding:7px 7px 10px!important}
+  .gh-catalog-shell .gh-track-wrap>.track strong{font-size:11px!important;overflow-wrap:anywhere!important}
+  .gh-catalog-shell .gh-track-wrap>.track small{font-size:9px!important;overflow-wrap:anywhere!important}
+  .gh-merged-tags{gap:6px!important}
+  .statement{padding:78px 0!important;overflow:hidden!important}
+  .statement h2{font-size:clamp(46px,11.6vw,84px)!important;letter-spacing:-.085em!important;
+    overflow-wrap:anywhere!important;line-height:.94!important}
+  .about{padding:65px 0!important}
+  .about-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:22px!important}
+  .about-art.about-duo{width:100%!important;height:360px!important;min-height:0!important;max-width:100%!important}
+  .about-copy{width:100%!important;min-width:0!important}
+  .about-copy h2{font-size:clamp(40px,10vw,70px)!important;line-height:.98!important}
+  .footer .gh-social-footer h2{font-size:clamp(42px,11vw,76px)!important}
+  .footer .footer-top.gh-social-footer>div:first-child>p{font-size:clamp(17px,4.6vw,24px)!important;
+    max-width:100%!important;overflow-wrap:anywhere!important}
+  .footer .footer-top.gh-social-footer>.linkset{grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    max-width:100%!important;gap:8px!important}
+  .footer .footer-top.gh-social-footer>.linkset>a.gh-service-link{
+    min-width:0!important;padding:8px!important;gap:7px!important;min-height:50px!important;
+    white-space:normal!important}
+  .footer .gh-social-footer .gh-service-name{font-size:10px!important;overflow-wrap:anywhere!important}
+  .footer .gh-social-footer .gh-service-icon{flex-basis:29px!important;width:29px!important;height:29px!important}
+  .footer .gh-social-footer .gh-service-icon svg{width:17px!important;height:17px!important}
+  .footer .gh-social-footer .gh-service-arrow{font-size:11px!important}
+  .footer-giant{font-size:18.8vw!important;white-space:nowrap!important;letter-spacing:-.105em!important}
+  body.gh-music-page .discography-page{padding:60px 0!important}
+  body.gh-music-page .discography-page .page-title{font-size:clamp(43px,9.9vw,69px)!important;
+    line-height:.98!important;overflow-wrap:anywhere!important}
+  body.gh-music-page .discography-page .controls{gap:9px!important;padding:11px!important}
+  body.gh-music-page .discography-page .controls input{min-width:0!important;flex-basis:100%!important;width:100%!important}
+  body.gh-music-page .discography-page .filter{width:100%!important;gap:4px!important}
+  body.gh-music-page .discography-page .filter button{
+    min-width:0!important;flex:1 1 auto!important;font-size:9px!important;white-space:normal!important;
+    padding:9px 8px!important}
+  body.gh-music-page .discography-page .songs{grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:9px!important}
+  body.gh-music-page .discography-page .song{min-width:0!important;padding:7px!important}
+  body.gh-music-page .discography-page .song strong{font-size:11px!important;overflow-wrap:anywhere!important}
+  body.gh-music-page .discography-page .song small{font-size:9px!important;overflow-wrap:anywhere!important}
+  .album-hero .album-breadcrumb{font-size:10px!important;letter-spacing:.05em!important;overflow-wrap:anywhere!important}
+  .album-title{font-size:clamp(55px,14vw,90px)!important}
+  .album-lead{font-size:16px!important}
+  .album-details{gap:6px!important}
+  .album-details span{font-size:10px!important;padding:8px 10px!important}
+  .section-heading{font-size:clamp(37px,9vw,60px)!important;line-height:1!important;overflow-wrap:anywhere!important}
+  .track-list .track{display:grid!important;grid-template-columns:25px minmax(0,1fr) 44px auto!important;
+    gap:7px!important;min-height:62px!important;padding:9px 0!important}
+  .track-list .track .number{font-size:10px!important}
+  .track-list .track strong{min-width:0!important;font-size:12px!important;overflow-wrap:anywhere!important}
+  .track-list .track .duration{font-size:10px!important}
+  .track-list .track a{font-size:10px!important;padding:8px 6px!important;white-space:nowrap!important}
+  .album-actions a{font-size:11px!important;min-height:45px!important;padding:11px 12px!important}
+  .album-footer .album-shell{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+  #gh-float-top{width:44px!important;height:44px!important;right:13px!important;
+    bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;font-size:24px!important;
+    border-radius:13px!important}
+  body:has(#gh-music-dock.show) #gh-float-top{bottom:calc(94px + env(safe-area-inset-bottom,0px))!important}
+  #gh-music-dock{width:calc(100vw - 18px)!important;max-width:100%!important;
+    padding:8px!important;gap:7px!important;bottom:8px!important}
+  #gh-music-dock>img{width:38px!important;height:38px!important}
+  #gh-music-dock .gh-dock-text{min-width:0!important}
+  #gh-music-dock strong{font-size:11px!important}
+  #gh-music-dock .gh-time{display:none!important}
+}
+@media(max-width:380px){
+  .header{padding-inline:10px!important}
+  .header .logo{font-size:20px!important}
+  .header-right{gap:4px!important}
+  .lang-current{min-width:55px!important;height:36px!important}
+  .mobile-menu summary{font-size:10px!important;padding:8px 2px!important}
+  .hero-art{height:320px!important}
+  .hero-art .hero-cover.gh-portrait,.hero-art .hero-cover.gh-portrait:hover{
+    height:293px!important;width:min(61vw,224px)!important}
+  .hero-copy h1{font-size:clamp(38px,10vw,53px)!important}
+  .sub-hero h1{font-size:clamp(43px,11vw,60px)!important}
+  .footer .footer-top.gh-social-footer>.linkset>a.gh-service-link{gap:5px!important;padding:7px 5px!important}
+  .footer .gh-social-footer .gh-service-name{font-size:9px!important}
+  .track-list .track{grid-template-columns:21px minmax(0,1fr) 40px auto!important;gap:4px!important}
+  .track-list .track a{font-size:9px!important;padding:6px 4px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  .gh-scroll-enter,.gh-artist-reveal,.gh-music-reveal{filter:none!important;transform:none!important}
+}
