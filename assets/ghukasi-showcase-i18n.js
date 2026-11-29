@@ -162,6 +162,18 @@ const HOME={
 '.about-copy .section-tag':'homeAboutTag','.about-copy h2':'homeAboutHtml','.about-copy .copy:not(.ru)':'homeAboutOne','.about-copy .copy.ru':'homeAboutTwo','.about-links .primary':'homeBiography',
 '.watch-copy .section-tag':'homeVideoTag','.watch-copy h2':'homeVideoHtml','.watch-copy p':'homeVideoDesc','.watch-copy .btn':'homeVisitYoutube','.hero-label':'homeAlbumBadge','.hero-art-code':'homeArtLabel','.about-art .art-stamp':'homeAboutStamp','.footer-bottom span:nth-child(2)':'homeFooterSmall','.footer-top .section-tag':'homeFooterTag','.footer-top h2':'homeFooterHtml','.footer-bottom a[href="#top"]':'homeToTop'};
 const HTML_KEYS=new Set(['homeTop','homeHeroHtml','homeConnectHtml','homeReleasesHtml','homeStatementHtml','homeCatalogHtml','homeAboutHtml','homeVideoHtml','homeFooterHtml']);
+const MORE_LINKS={
+en:{bioDreamsCta:"DREAMS ALBUM / 11 TRACKS ↗",musicDreamsCta:"DREAMS ALBUM ↗",newTag:"GHUKASI / NEW"},
+ru:{bioDreamsCta:"АЛЬБОМ DREAMS / 11 ТРЕКОВ ↗",musicDreamsCta:"АЛЬБОМ DREAMS ↗",newTag:"GHUKASI / НОВИНКА"},
+he:{bioDreamsCta:"אלבום DREAMS / 11 רצועות ↗",musicDreamsCta:"אלבום DREAMS ↗",newTag:"GHUKASI / חדש"},
+hy:{bioDreamsCta:"DREAMS ԱԼԲՈՄ / 11 ԵՐԳ ↗",musicDreamsCta:"DREAMS ԱԼԲՈՄ ↗",newTag:"GHUKASI / ՆՈՐ"}
+};
+for(const code of ['en','ru','he','hy'])Object.assign(TEXT[code],MORE_LINKS[code]);
+const LAST_LABELS={
+ '.bio-grid article a[href*="/dreams/"]':'bioDreamsCta',
+ '.sub-hero .action-row a[href*="/dreams/"]':'musicDreamsCta',
+ '.gh-new-placeholder > span':'newTag'
+};
 const originals=new WeakMap();
 let lang='en';
 function register(el,kind,key){
@@ -171,6 +183,7 @@ function register(el,kind,key){
 function initLabels(){
  if(document.querySelector('.hero-word'))for(const [selector,key] of Object.entries(HOME))document.querySelectorAll(selector).forEach(el=>register(el,key==='searchPlaceholder'?'placeholder':HTML_KEYS.has(key)?'html':'text',key));
  for(const [selector,key] of Object.entries(EXTRA_LABELS))document.querySelectorAll(selector).forEach(el=>register(el,EXTRA_HTML_KEYS.has(key)?'html':'text',key));
+ for(const [selector,key] of Object.entries(LAST_LABELS))document.querySelectorAll(selector).forEach(el=>register(el,'text',key));
  for(const el of document.querySelectorAll('.ribbon-track span'))if(el.textContent==='THE SOUND OF GHUKASI')register(el,'text','homeRibbon');
  for(const el of document.querySelectorAll('[data-i18n],[data-i18n-html],[data-i18n-placeholder]'))originals.set(el,{html:el.innerHTML,text:el.textContent,placeholder:el.getAttribute('placeholder')});
  for(const el of document.querySelectorAll('.release-tile small,.track small,.song small'))originals.set(el,{text:el.textContent});

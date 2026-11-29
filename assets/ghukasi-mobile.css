@@ -1,3 +1,5 @@
+/* Keep the Russian-only biography paragraph out of EN, HE and HY translations. */
+html:not([lang="ru"]) .about-copy .copy.ru{display:none!important}
 /* GHUKASI 2026 mobile rebuild. Loaded last after the page's own inline styles.
    All existing content, player, catalog, navigation, and multilingual UI are kept. */
 html,body{max-width:100%;overflow-x:clip}
