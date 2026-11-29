@@ -1,0 +1,511 @@
+/* GHUKASI official website: extended editorial artist design. */
+:root{--gh-accent:#d8ff54}
+html.gh-preview-ready{scroll-behavior:smooth}
+.gh-preview-label{position:fixed;z-index:1000;left:14px;bottom:14px;pointer-events:none;border:1px solid #cfff627c;background:#0b0d0ce9;color:#d8ff54;padding:8px 12px;border-radius:30px;font:800 10px/1.3 'Space Grotesk',sans-serif;letter-spacing:.12em;box-shadow:0 10px 32px #0008}
+.hero-art .cover-back{display:none!important}
+.hero-art .hero-cover.gh-portrait{top:0!important;left:18%!important;width:min(73%,395px)!important;height:min(100%,480px)!important;max-height:480px;aspect-ratio:3/4!important;transform:rotate(-5deg);border:1px solid #d0ff927d;border-radius:18px!important;box-shadow:0 25px 75px #000d,0 0 58px #b9ff5840;display:block;position:absolute;overflow:hidden;transform-style:preserve-3d;will-change:transform}
+.hero-art .hero-cover.gh-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%;transform:scale(1.04);animation:none!important}
+.hero-art .hero-cover.gh-portrait:hover{box-shadow:0 35px 85px #000d,0 0 70px #b9ff5854}
+.hero-art .hero-cover.gh-portrait::after{background:linear-gradient(150deg,#ffffff20,transparent 25%,#0003)}
+.hero-art .hero-art-code{color:#d5d0e2}
+@keyframes gh-portrait-breathe{to{transform:scale(1.10) translateY(-6px)}}
+.about-art.about-duo{position:relative!important;min-height:490px!important;max-height:none!important;aspect-ratio:1.06!important;padding:12px!important;overflow:hidden!important;display:block!important;width:100%!important}
+.about-art.about-duo img{position:absolute!important;display:block!important;border-radius:11px!important;object-fit:contain!important;object-position:center!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;box-shadow:0 22px 45px #000c!important;background:#0a0b10!important;border:1px solid #ddd5ff43!important;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s!important;will-change:transform}
+.about-art.about-duo .about-beach{width:49%!important;height:79%!important;left:5%!important;top:7%!important;transform:rotate(-6deg)!important}
+.about-art.about-duo .about-dj{width:49%!important;height:79%!important;right:4%!important;left:auto!important;top:12%!important;transform:rotate(6deg)!important;object-fit:cover!important;object-position:center 28%!important}
+.about-art.about-duo:hover .about-beach{transform:rotate(-3deg) translateY(-8px)!important}
+.about-art.about-duo:hover .about-dj{transform:rotate(3deg) translateY(-8px)!important}
+.about-art.about-duo .art-stamp{z-index:3!important;background:#0b0b13d9;padding:6px 9px;border-radius:4px;bottom:13px!important;left:15px!important}
+.gh-release-wrap,.gh-track-wrap{position:relative;min-width:0}
+.release-layout.release-equal-grid>.gh-release-wrap>.release-tile{display:flex;min-height:330px;height:100%;width:100%;border-radius:10px}
+.release-layout.release-equal-grid>.gh-release-wrap .release-tile img{object-fit:cover}
+.gh-preview-play{position:absolute;z-index:8;right:11px;top:11px;width:43px;height:43px;background:#d8ff54;color:#0c110b;border:1px solid #eaff9a;box-shadow:0 5px 22px #000a;border-radius:50%;display:grid;place-items:center;cursor:pointer;font:900 18px/1 'Space Grotesk',system-ui;transform:translateY(0);transition:transform .25s,background .25s,color .25s}
+.gh-preview-play:hover,.gh-preview-play:focus-visible{transform:scale(1.14);background:#f3ffbf}
+.gh-preview-play:not(.gh-ready){background:#eeeeec;color:#232323;border-color:#d0d2d0}
+.gh-preview-play.gh-playing{background:#fff;color:#111}
+.gh-release-wrap.gh-playing .release-tile:before,.gh-track-wrap.gh-playing .trackimg:before{content:'';position:absolute;inset:0;border:2px solid #d8ff54;z-index:1;pointer-events:none;border-radius:inherit}
+.gh-play-progress{pointer-events:none;position:absolute;z-index:7;bottom:0;left:0;width:100%;height:3px;background:#ffffff18;overflow:hidden}
+.gh-play-progress i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:#d8ff54}
+.gh-track-wrap>.track{display:block;height:100%!important}
+.gh-track-wrap .gh-preview-play{right:17px;top:17px;width:35px;height:35px;font-size:16px}
+.gh-track-wrap .gh-play-progress{bottom:0;border-radius:0 0 6px 6px}
+#gh-music-dock{position:fixed;z-index:1002;left:50%;bottom:15px;display:flex;align-items:center;gap:11px;width:min(93vw,530px);border-radius:15px;border:1px solid #baff6480;background:rgba(13,16,15,.94);color:#fff;padding:10px;backdrop-filter:blur(18px);box-shadow:0 15px 60px #000d;transform:translate(-50%,145%);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+#gh-music-dock.show{transform:translate(-50%,0)}
+#gh-music-dock>img{display:block;width:48px;height:48px;object-fit:cover;border-radius:7px;background:#263329}
+#gh-music-dock .gh-dock-text{flex:1;min-width:0}
+#gh-music-dock strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:800 12px 'Space Grotesk',system-ui}
+#gh-music-dock small{display:block;color:#b4b8b0;font:500 10px 'DM Sans',system-ui;margin-bottom:3px}
+#gh-music-dock input{width:100%;height:9px;accent-color:#d8ff54;cursor:pointer}
+#gh-music-dock button{border:0;border-radius:50%;background:#d8ff54;color:#0e140e;width:36px;height:36px;flex:none;display:grid;place-items:center;font-weight:900}
+#gh-music-dock .gh-close{background:transparent;color:#b6b9b8;width:27px}
+#gh-music-dock .gh-time{font-size:10px;color:#c0c5be;white-space:nowrap}
+.gh-apple-credit{font-size:9px;color:#babdb9;text-align:right}
+#gh-cursor-ring,#gh-cursor-dot{position:fixed;left:0;top:0;z-index:1200;pointer-events:none;opacity:0}
+#gh-cursor-ring{width:40px;height:40px;margin:-20px 0 0 -20px;border:1.5px solid #d8ff54;border-radius:50%;box-shadow:0 0 20px #d8ff5440,0 0 0 1px #b0ff4b22 inset;transition:width .25s,height .25s,margin .25s,opacity .2s,background .25s}
+#gh-cursor-dot{width:5px;height:5px;margin:-2.5px;background:#d8ff54;border-radius:50%;transition:opacity .2s}
+#gh-cursor-ring.gh-hover{width:66px;height:66px;margin:-33px 0 0 -33px;background:#d8ff5426}
+@media (hover:hover) and (pointer:fine){html.gh-custom-cursor,html.gh-custom-cursor a,html.gh-custom-cursor button{cursor:none!important}}
+@media(max-width:1200px){.release-layout.release-equal-grid>.gh-release-wrap>.release-tile{min-height:330px}}
+@media(max-width:980px){.about-art.about-duo{height:460px!important;min-height:460px!important;aspect-ratio:1.12!important}}
+@media(max-width:650px){.release-layout.release-equal-grid>.gh-release-wrap>.release-tile{min-height:225px}.hero-art .hero-cover.gh-portrait{left:24%!important;width:min(56%,260px)!important;height:315px!important;top:1%!important}.about-art.about-duo{height:365px!important;min-height:365px!important}.gh-preview-play{width:35px;height:35px;font-size:16px;right:7px;top:7px}.gh-track-wrap .gh-preview-play{right:14px;top:14px;width:31px;height:31px}#gh-music-dock .gh-time{display:none}.gh-preview-label{font-size:8px;bottom:6px;left:7px;opacity:.6}}
+@media(max-width:380px){.release-layout.release-equal-grid>.gh-release-wrap>.release-tile{min-height:180px}.about-art.about-duo{height:295px!important;min-height:295px!important}}
+@media(hover:none){#gh-cursor-ring,#gh-cursor-dot{display:none}}
+@media(prefers-reduced-motion:reduce){.hero-art .hero-cover.gh-portrait img{animation:none}#gh-cursor-ring,#gh-cursor-dot{display:none}html.gh-custom-cursor,html.gh-custom-cursor a,html.gh-custom-cursor button{cursor:revert!important}}
+
+/* Keep the original catalog grids working even when player buttons are added alongside cards. */
+.gh-track-wrap:has(> .track[hidden]),.gh-song-wrap:has(> .song[hidden]){display:none!important}
+.gh-song-wrap{position:relative;min-width:0}.gh-song-wrap>.song{display:block;height:100%!important}
+.gh-song-wrap .gh-preview-play{width:35px;height:35px;top:16px;right:16px}
+.gh-song-wrap .gh-play-progress{bottom:0}
+@media(max-width:650px){.gh-song-wrap .gh-preview-play{top:13px;right:13px;width:31px;height:31px}}
+
+/* MERGED MUSIC + PULSING HERO VISUALIZER — preview only, original site unaffected */
+.gh-hero-equalizer{position:absolute;bottom:53px;left:0;right:0;height:100px;z-index:2;pointer-events:none;overflow:hidden;opacity:.84;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
+.gh-hero-equalizer::before{content:"";position:absolute;inset:auto 0 0;height:48px;background:linear-gradient(to top,#c0ff5520,transparent);filter:blur(20px)}
+.gh-eq-bars{display:flex;align-items:flex-end;gap:3px;height:100%;padding:0 max(16px,2vw);width:100%;overflow:hidden}
+.gh-eq-bar{display:block;flex:1;min-width:2px;max-width:19px;height:var(--bar-height,48px);background:linear-gradient(to top,#98c84e66 0%,#c9ff57e0 54%,#a77effab 100%);border-radius:4px 4px 0 0;box-shadow:0 -5px 16px #cfff5420;transform-origin:center bottom;animation:gh-eq-bounce var(--bar-speed,1.2s) ease-in-out infinite alternate;animation-delay:var(--bar-delay,0s)}
+.gh-eq-bar:nth-child(7n+2){background:linear-gradient(to top,#6e5dcd55,#a784fa99,#d5ff7ccc)}
+.gh-eq-bar:nth-child(9n+4){background:linear-gradient(to top,#8a60d46b,#c0ff60d9)}
+.gh-hero-equalizer.is-playing .gh-eq-bar{filter:brightness(1.23);box-shadow:0 -7px 22px #d8ff5a55}
+@keyframes gh-eq-bounce{0%{transform:scaleY(.24)}35%{transform:scaleY(.70)}68%{transform:scaleY(.43)}100%{transform:scaleY(1)}}
+.gh-merged-music{padding:92px 0 104px!important;background:radial-gradient(ellipse at 85% 20%,#26204033,transparent 45%),#0b0a12!important}
+.gh-merged-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.6fr);gap:35px;align-items:end;margin-bottom:31px}
+.gh-merged-head h2{font:900 clamp(48px,6.55vw,108px)/.9 'Archivo Black',sans-serif;letter-spacing:-.075em;margin:15px 0 20px;text-transform:uppercase;color:#f7f6f4}
+.gh-merged-head h2 em{font-style:normal;color:var(--acid,#d8ff54)}
+.gh-merged-world{margin:0;font:900 clamp(18px,2.5vw,40px)/1.12 'Archivo Black',sans-serif;letter-spacing:-.055em;color:#d8d6e6}
+.gh-merged-world span{color:#9a84cf}.gh-merged-world strong{color:var(--acid,#d8ff54);font-weight:900}
+.gh-merged-intro{color:#c1bdcd;max-width:450px;padding-bottom:8px;line-height:1.78}
+.gh-merged-intro p{margin:0 0 22px;font-size:14px}.gh-merged-intro p b{color:var(--acid,#d8ff54)}
+.gh-merged-tags{display:flex;gap:8px;flex-wrap:wrap}.gh-merged-tags span{font-size:9px;font-weight:800;letter-spacing:.12em;border:1px solid #504c67;border-radius:30px;padding:7px 11px;color:#aaa9bb}
+.gh-catalog-shell.catalog{display:block!important;padding:0!important;margin:0!important;background:none!important;position:relative;overflow:visible!important;box-shadow:none!important;border:0!important}
+.gh-catalog-shell .controls{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:20px 19px!important;background:#171522!important;border:1px solid #3e3a50;border-radius:13px;margin:0 0 18px!important}
+.gh-catalog-shell .controls #search{border:1px solid #4d4761!important;background:#0d0b15!important;color:#fff!important;border-radius:8px;min-width:200px;flex:1;max-width:350px;min-height:43px}
+.gh-catalog-shell .controls #search::placeholder{color:#9593a7!important}
+.gh-catalog-shell .controls .filters{display:flex;flex-wrap:wrap;gap:6px}
+.gh-catalog-shell .controls button{border:1px solid #5a526b!important;background:#252136!important;color:#d0cdd9!important;border-radius:7px!important;padding:11px 13px!important;font-size:10px!important;font-weight:800!important;white-space:nowrap}
+.gh-catalog-shell .controls button.active,.gh-catalog-shell .controls button[aria-pressed="true"]{background:var(--acid,#d8ff54)!important;color:#10110c!important;border-color:var(--acid,#d8ff54)!important}
+.gh-catalog-shell .controls #year{background:#1d1929!important;color:#e9e8f2!important;border:1px solid #56506b!important;border-radius:8px!important;min-height:43px}
+.gh-catalog-shell .results{font-size:11px!important;font-weight:800!important;letter-spacing:.12em;color:#b6afca!important;padding:0 3px;margin:20px 0 16px!important}
+.gh-catalog-shell .trackgrid{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:13px!important}
+.gh-catalog-shell .gh-track-wrap{min-width:0;position:relative;display:block;will-change:transform}
+.gh-catalog-shell .gh-track-wrap:has(>.track[hidden]){display:none!important}
+.gh-catalog-shell .gh-track-wrap>.track{display:block!important;height:100%!important;background:#181622!important;color:#f8f7fa!important;border:1px solid #413951!important;border-radius:11px!important;padding:8px 8px 13px!important;box-shadow:0 12px 30px #0002!important;transform:none!important;transition:border-color .25s ease,background .25s ease,box-shadow .25s ease!important}
+.gh-catalog-shell .gh-track-wrap:hover>.track{border-color:#baff56a1!important;background:#221f30!important;box-shadow:0 19px 35px #0007,0 0 25px #d8ff5420!important}
+.gh-catalog-shell .gh-track-wrap .trackimg{border-radius:7px!important;aspect-ratio:1!important;overflow:hidden}
+.gh-catalog-shell .gh-track-wrap .trackimg img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.gh-catalog-shell .gh-track-wrap:hover img{transform:scale(1.075)}
+.gh-catalog-shell .gh-track-wrap>.track strong{color:#f5f5f8!important;font:800 12px/1.35 'DM Sans',sans-serif!important;min-height:30px;margin:10px 3px 5px!important;white-space:normal;overflow-wrap:anywhere}
+.gh-catalog-shell .gh-track-wrap>.track small{color:#b4b1bf!important;font-size:10px!important;margin:0 3px}
+.gh-catalog-shell .gh-track-wrap .gh-preview-play{position:absolute;z-index:5;right:15px;top:15px;width:35px;height:35px}
+.gh-catalog-shell .gh-track-wrap .gh-play-progress{bottom:0;border-radius:0 0 11px 11px}
+.gh-catalog-shell .catalog-more-wrap{margin-top:31px!important}
+.gh-catalog-shell .catalog-more{background:transparent!important;border:1px solid #8b9b65!important;color:var(--acid,#d8ff54)!important;border-radius:7px!important}
+.gh-catalog-shell .catalog-showing,.gh-catalog-shell .catalog-bottom{color:#b4afbf!important}
+.gh-catalog-shell .catalog-bottom{border-top:1px solid #464056!important;margin-top:25px}
+.gh-merged-footer{margin-top:25px!important;justify-content:center!important}
+.gh-merged-footer a{color:var(--acid,#d8ff54)!important}
+@media(max-width:1280px){.gh-catalog-shell .trackgrid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(max-width:1000px){.gh-catalog-shell .trackgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}.gh-merged-head{grid-template-columns:1fr;gap:10px}.gh-merged-intro{max-width:700px}}
+@media(max-width:700px){.gh-catalog-shell .trackgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.gh-merged-music{padding:65px 0!important}.gh-hero-equalizer{bottom:41px;height:67px}.gh-eq-bars{gap:2px}.gh-merged-head h2{font-size:clamp(40px,10vw,75px)}}
+@media(max-width:520px){.gh-catalog-shell .trackgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.gh-catalog-shell .controls{padding:12px!important;gap:9px!important}.gh-catalog-shell .controls #search{width:100%;max-width:none}.gh-merged-world{font-size:22px}.gh-catalog-shell .gh-track-wrap>.track strong{font-size:12px!important}.gh-catalog-shell .gh-track-wrap .gh-preview-play{top:12px;right:12px;width:32px;height:32px}.gh-hero-equalizer{bottom:38px;height:54px}.gh-merged-tags span{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.gh-eq-bar{animation:none;transform:scaleY(.35)}}
+
+/* November 29 review: single prominent footer social area, modestly lowered equalizer. Preview only. */
+.gh-hero-equalizer{bottom:15px!important}
+.footer-top.gh-social-footer{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:31px!important;justify-content:flex-start!important}
+.gh-social-footer>div:first-child{width:100%;max-width:1100px}
+.gh-social-footer h2{font-size:clamp(56px,8vw,116px)!important;line-height:.95!important;margin:18px 0 20px!important}
+.gh-social-footer>div:first-child>p{max-width:900px!important;font-size:clamp(16px,1.6vw,21px)!important;line-height:1.65!important;color:#d3d0dc!important;margin:0!important}
+html[lang="ru"] .gh-social-footer>div:first-child>p:not(.gh-footer-ru){display:none!important}
+html:not([lang="ru"]) .gh-social-footer .gh-footer-ru{display:none!important}
+.gh-social-footer .gh-footer-ru{display:block}
+.footer .gh-social-footer .linkset{width:100%!important;max-width:none!important;min-width:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+.footer .gh-social-footer .linkset a{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:72px!important;border:1px solid #403b54!important;border-radius:9px!important;background:linear-gradient(135deg,#191521,#111017)!important;color:#f4f2f7!important;padding:16px 19px!important;font-size:clamp(14px,1.3vw,18px)!important;letter-spacing:.06em!important;line-height:1.3!important;transition:transform .25s,border-color .25s,box-shadow .25s,background .25s!important;white-space:normal!important}
+.footer .gh-social-footer .linkset a:hover,.footer .gh-social-footer .linkset a:focus-visible{transform:translateY(-4px)!important;border-color:var(--acid,#d8ff54)!important;color:var(--acid,#d8ff54)!important;box-shadow:0 15px 30px #0006,0 0 28px #d8ff5412!important;background:#221e2d!important}
+.footer .gh-social-footer .linkset a:nth-child(1){border-left:3px solid #25d366!important}
+.footer .gh-social-footer .linkset a:nth-child(2){border-left:3px solid #ff6b9a!important}
+.footer .gh-social-footer .linkset a:nth-child(3){border-left:3px solid #ff414e!important}
+.footer .gh-social-footer .linkset a:nth-child(4){border-left:3px solid #ef5ab8!important}
+.footer .gh-social-footer .linkset a:nth-child(5){border-left:3px solid #ef4c79!important}
+.footer .gh-social-footer .linkset a:nth-child(6){border-left:3px solid #5d8af0!important}
+.gh-merged-head .gh-merged-world{margin-top:5px}
+@media(max-width:850px){.footer .gh-social-footer .linkset{grid-template-columns:repeat(2,minmax(0,1fr))!important}.footer .gh-social-footer .linkset a{min-height:64px!important;padding:13px 16px!important}.gh-hero-equalizer{bottom:9px!important}}
+@media(max-width:520px){.footer .gh-social-footer .linkset{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.footer .gh-social-footer .linkset a{min-height:63px!important;padding:13px 11px!important;font-size:12px!important}.gh-social-footer h2{font-size:clamp(42px,12vw,67px)!important}.gh-social-footer>div:first-child>p{font-size:16px!important}.gh-hero-equalizer{bottom:6px!important}}
+
+/* Requested final footer typography: large statement directly below FOLLOW THE SOUND. Preview only. */
+.footer .gh-social-footer>div:first-child{width:100%!important;max-width:1170px!important}
+.footer .gh-social-footer>div:first-child>h2{margin-bottom:23px!important}
+.footer .gh-social-footer>div:first-child>p{width:100%!important;max-width:1040px!important;font-size:clamp(23px,2.55vw,36px)!important;line-height:1.46!important;font-weight:600!important;letter-spacing:-.025em!important;color:#efedf4!important;margin:0 0 3px!important}
+.footer .gh-social-footer>div:first-child>.gh-footer-ru{color:#e8e7ed!important}
+.footer .gh-social-footer>.linkset{margin-top:10px!important}
+@media(max-width:700px){.footer .gh-social-footer>div:first-child>p{font-size:clamp(21px,4.6vw,29px)!important;line-height:1.52!important}.footer .gh-social-footer>div:first-child>h2{margin-bottom:19px!important}}
+@media(max-width:430px){.footer .gh-social-footer>div:first-child>p{font-size:21px!important;line-height:1.55!important}}
+
+/* Explicit request: the WHOLE social block (large intro + large links) sits directly UNDER the footer title. */
+.footer .footer-top.gh-social-footer{display:grid!important;grid-template-columns:minmax(0,1fr)!important;row-gap:25px!important;align-content:start!important;justify-items:stretch!important}
+.footer .footer-top.gh-social-footer>div:first-child{display:flex!important;flex-direction:column!important;align-items:flex-start!important;width:100%!important;max-width:1200px!important}
+.footer .footer-top.gh-social-footer>div:first-child>h2{display:block!important;margin:18px 0 20px!important}
+.footer .footer-top.gh-social-footer>div:first-child>p{font-size:clamp(27px,3.1vw,46px)!important;max-width:1150px!important;line-height:1.4!important;margin:0!important;font-weight:600!important}
+.footer .footer-top.gh-social-footer>.linkset{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;width:100%!important;max-width:none!important;margin:8px 0 0!important}
+.footer .footer-top.gh-social-footer>.linkset>a{display:flex!important;align-items:center!important;min-height:102px!important;padding:24px 25px!important;font-size:clamp(19px,1.7vw,25px)!important;font-weight:800!important}
+@media(max-width:800px){.footer .footer-top.gh-social-footer>.linkset{grid-template-columns:repeat(2,minmax(0,1fr))!important}.footer .footer-top.gh-social-footer>div:first-child>p{font-size:clamp(24px,4.6vw,33px)!important}.footer .footer-top.gh-social-footer>.linkset>a{min-height:87px!important;font-size:clamp(16px,2.6vw,21px)!important;padding:16px!important}}
+@media(max-width:450px){.footer .footer-top.gh-social-footer>div:first-child>p{font-size:24px!important}.footer .footer-top.gh-social-footer>.linkset{gap:9px!important}.footer .footer-top.gh-social-footer>.linkset>a{min-height:76px!important;font-size:15px!important;padding:12px!important}}
+
+/* Final color treatment: large GHUKASI footer is not plain white. Isolated preview only. */
+.footer .gh-social-footer h2{
+  background:linear-gradient(112deg,#f8f7f2 0%,#f8f7f2 39%,#d8ff54 66%,#b28aff 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important
+}
+.footer .gh-social-footer .gh-footer-ru{max-width:1120px!important}
+.footer .gh-social-footer .gh-footer-line{display:block!important;line-height:1.43!important}
+.footer .gh-social-footer .gh-footer-line-a{color:#ebeaf1!important}
+.footer .gh-social-footer .gh-footer-line-a strong{color:var(--acid,#d8ff54)!important;font-weight:900!important}
+.footer .gh-social-footer .gh-footer-line-b{color:#c9beda!important;margin-top:9px!important}
+.footer .gh-social-footer .gh-footer-line-b strong{color:#b99aff!important;font-weight:900!important}
+.footer .gh-social-footer .gh-footer-line-b b{color:var(--acid,#d8ff54)!important;font-weight:900!important;letter-spacing:.012em!important}
+.footer .gh-social-footer>div:first-child>p:not(.gh-footer-ru){
+ background:linear-gradient(115deg,#f0eef5 0%,#e2e0e9 45%,#bdabff 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important
+}
+@media(max-width:520px){.footer .gh-social-footer .gh-footer-line-b{margin-top:12px!important}}
+
+/* Unified GHUKASI headline identity: white first line, signature acid-lime second line. */
+.footer .gh-social-footer h2{
+ background:none!important;color:#f7f7f3!important;
+ -webkit-background-clip:initial!important;background-clip:initial!important;
+ -webkit-text-fill-color:#f7f7f3!important;
+}
+.footer .gh-social-footer h2 em{
+ display:inline-block!important;font-style:normal!important;
+ color:var(--acid,#d8ff54)!important;-webkit-text-fill-color:var(--acid,#d8ff54)!important;
+}
+.footer .gh-social-footer .gh-footer-line-a,
+.footer .gh-social-footer .gh-footer-line-b{color:#d9d8e0!important}
+.footer .gh-social-footer .gh-footer-line-b strong,
+.footer .gh-social-footer .gh-footer-line-a strong,
+.footer .gh-social-footer .gh-footer-line-b b{
+ color:var(--acid,#d8ff54)!important;
+ -webkit-text-fill-color:var(--acid,#d8ff54)!important
+}
+.footer .gh-social-footer>div:first-child>p:not(.gh-footer-ru){
+ background:none!important;
+ -webkit-background-clip:initial!important;background-clip:initial!important;
+ color:#d9d8e0!important;-webkit-text-fill-color:#d9d8e0!important;
+}
+
+/* Preview service cards: real inline SVG logos from the original GHUKASI design. */
+.footer .gh-social-footer .gh-footer-other{display:none!important}
+html[lang^="en"] .footer .gh-social-footer .gh-footer-other[data-gh-lang="en"],
+html[lang="he"] .footer .gh-social-footer .gh-footer-other[data-gh-lang="he"],
+html[lang="hy"] .footer .gh-social-footer .gh-footer-other[data-gh-lang="hy"]{
+ display:block!important
+}
+html[lang="ru"] .footer .gh-social-footer .gh-footer-ru{display:block!important}
+.footer .gh-social-footer .gh-footer-other strong{
+ color:var(--acid,#d8ff54)!important;
+ -webkit-text-fill-color:var(--acid,#d8ff54)!important;
+ font-weight:900!important
+}
+.footer .gh-social-footer .linkset .gh-service-link{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ gap:18px!important
+}
+.footer .gh-social-footer .gh-service-icon{
+ display:inline-grid;place-items:center;flex:0 0 60px;width:60px;height:60px;
+ border-radius:15px;background:var(--service-color,#3d4c4b);
+ color:#fff;box-shadow:0 6px 23px #0005;
+ transition:transform .3s ease,box-shadow .3s ease;
+}
+.footer .gh-social-footer .gh-service-icon svg{
+ display:block;width:35px;height:35px;fill:currentColor
+}
+.footer .gh-social-footer .gh-service-link:hover .gh-service-icon{
+ transform:scale(1.08) rotate(-4deg);box-shadow:0 8px 28px #0008
+}
+.footer .gh-social-footer .gh-service-name{
+ display:inline-block;flex:1;min-width:0;
+ font-weight:900;letter-spacing:.025em
+}
+.footer .gh-social-footer .gh-service-arrow{
+ flex:none;font-size:22px;line-height:1;color:var(--acid,#d8ff54)
+}
+@media(max-width:800px){
+ .footer .gh-social-footer .linkset .gh-service-link{gap:12px!important}
+ .footer .gh-social-footer .gh-service-icon{flex-basis:49px;width:49px;height:49px;border-radius:12px}
+ .footer .gh-social-footer .gh-service-icon svg{width:28px;height:28px}
+ .footer .gh-social-footer .gh-service-arrow{font-size:18px}
+}
+@media(max-width:450px){
+ .footer .gh-social-footer .linkset .gh-service-link{gap:8px!important}
+ .footer .gh-social-footer .gh-service-icon{flex-basis:40px;width:40px;height:40px;border-radius:10px}
+ .footer .gh-social-footer .gh-service-icon svg{width:23px;height:23px}
+ .footer .gh-social-footer .gh-service-arrow{font-size:15px}
+ .footer .gh-social-footer .gh-service-name{font-size:12px}
+}
+
+/* Preview v9: DJ-style motion upgrade, preserving ALL GHUKASI sections and layout. */
+@media (hover:hover) and (pointer:fine){
+ .hero-art .hero-cover.gh-portrait{
+  transition:box-shadow .5s ease!important;
+  transform-style:preserve-3d!important;
+  backface-visibility:hidden;
+  will-change:transform
+ }
+ .hero-art .hero-cover.gh-portrait:hover{box-shadow:0 38px 98px #000e,0 0 88px #b8ff5852!important}
+}
+.gh-scroll-motion .gh-scroll-enter{
+ opacity:0;
+ transform:translate3d(0,48px,0) scale(.985);
+ filter:blur(5px);
+ transition:
+   opacity .9s cubic-bezier(.19,1,.22,1) var(--gh-delay,0ms),
+   transform 1.05s cubic-bezier(.19,1,.22,1) var(--gh-delay,0ms),
+   filter .9s ease var(--gh-delay,0ms);
+ will-change:opacity,transform;
+}
+.gh-scroll-motion .gh-scroll-enter.gh-in{
+ opacity:1;
+ transform:translate3d(0,0,0) scale(1);
+ filter:blur(0);
+}
+.gh-scroll-motion .gh-catalog-shell .gh-track-wrap.gh-scroll-enter{
+ transform:translate3d(0,28px,0) scale(.94)
+}
+.gh-scroll-motion .gh-catalog-shell .gh-track-wrap.gh-scroll-enter.gh-in{
+ transform:translate3d(0,0,0) scale(1)
+}
+.gh-scroll-motion .gh-merged-head h2.gh-scroll-enter,
+.gh-scroll-motion .about-copy h2.gh-scroll-enter,
+.gh-scroll-motion .footer-top h2.gh-scroll-enter{
+ clip-path:inset(0 0 15% 0);
+ transition:opacity .9s cubic-bezier(.19,1,.22,1),transform 1.08s cubic-bezier(.19,1,.22,1),clip-path 1.08s cubic-bezier(.19,1,.22,1),filter .9s ease
+}
+.gh-scroll-motion .gh-merged-head h2.gh-in,
+.gh-scroll-motion .about-copy h2.gh-in,
+.gh-scroll-motion .footer-top h2.gh-in{clip-path:inset(0 0 0 0)}
+@media(prefers-reduced-motion:reduce){
+ .gh-scroll-motion .gh-scroll-enter,
+ .gh-scroll-motion .gh-scroll-enter.gh-in{
+  opacity:1!important;transform:none!important;
+  filter:none!important;clip-path:none!important;
+  transition:none!important
+ }
+ .hero-art .hero-cover.gh-portrait{transition:none!important}
+}
+
+/* User-requested exact movement: no idle photo animation and no scroll-induced translation. */
+.hero-art .hero-cover.gh-portrait{
+ animation:none!important;
+ transition:transform .22s cubic-bezier(.2,.7,.3,1),box-shadow .3s ease!important;
+}
+.hero-art .hero-cover.gh-portrait img{
+ animation:none!important;
+ transform:scale(1.04)!important;
+ transition:none!important;
+}
+.hero-art .hero-cover.gh-portrait:hover{
+ transform:none;
+}
+.hero-art:before,.hero-art:after{
+ animation:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-art .hero-cover.gh-portrait{transform:rotate(-5deg)!important;transition:none!important}
+}
+
+/* New verified singles: original Amazon Music artworks where available; otherwise clearly labeled neutral cover. */
+.gh-new-art .gh-new-placeholder,
+.trackimg.gh-new-art .gh-new-placeholder,
+.cover.gh-new-art .gh-new-placeholder{
+ width:100%;height:100%;min-height:120px;aspect-ratio:1;
+ display:flex;flex-direction:column;justify-content:space-between;gap:13px;
+ padding:16px 12px;border-radius:7px;
+ background:radial-gradient(circle at 74% 24%,#7053ac86,transparent 55%),linear-gradient(145deg,#222234,#0d0e15);
+ color:#f6f5f7;border:1px solid #a084ff48;overflow:hidden;
+}
+.gh-new-placeholder>span{font:800 10px/1.2 'DM Sans',sans-serif;letter-spacing:.18em;color:var(--acid,#d8ff54)}
+.gh-new-placeholder>b{font:900 clamp(13px,1.35vw,22px)/1.15 'Archivo Black',sans-serif;letter-spacing:-.045em;overflow-wrap:anywhere}
+#trackgrid .track[data-new="true"]{border-color:#b4ff5744!important}
+#all-tracks .song[data-new="true"]{border-color:#b4ff5744!important}
+@media(max-width:700px){.gh-new-art .gh-new-placeholder{padding:11px 8px}.gh-new-placeholder>b{font-size:13px}.gh-new-placeholder>span{font-size:8px}}
+
+/* GHUKASI preview 12: subdued music ribbon, upright portrait without neon outline. */
+.hero-art .hero-art-code{display:none!important}
+.sound-ribbon{
+ background:#1f281f!important;color:#bccd91!important;
+ border-top:1px solid #51664166!important;border-bottom:1px solid #51664166!important;
+ padding:11px 0!important;box-shadow:none!important;
+}
+.sound-ribbon .ribbon-track{
+ font-size:13px!important;letter-spacing:1.15px!important;
+ opacity:.86!important
+}
+.hero-art .hero-cover.gh-portrait,
+.hero-art .hero-cover.gh-portrait:hover{
+ border:0!important;outline:0!important;
+ box-shadow:0 24px 60px rgba(0,0,0,.45)!important;
+ transform:translate3d(0,0,0);
+ transition:transform .20s ease-out,box-shadow .25s ease!important;
+}
+.hero-art .hero-cover.gh-portrait img{
+ animation:none!important;transform:scale(1.04)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-art .hero-cover.gh-portrait{transform:none!important;transition:none!important}
+}
+/* Original fog-from-blur animation stays; its .gh-in state is rearmed by preview.js on upward exit. */
+
+/* Preview v13: restore the original angled hero portrait with a slight right shift. */
+.hero-art .hero-cover.gh-portrait,
+.hero-art .hero-cover.gh-portrait:hover{
+  transform:translate3d(14px,0,0) rotate(-5deg);
+}
+@media(max-width:650px){
+  .hero-art .hero-cover.gh-portrait,
+  .hero-art .hero-cover.gh-portrait:hover{transform:translate3d(8px,0,0) rotate(-5deg);}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-art .hero-cover.gh-portrait,
+  .hero-art .hero-cover.gh-portrait:hover{transform:translate3d(14px,0,0) rotate(-5deg)!important;}
+}
+@media(prefers-reduced-motion:reduce) and (max-width:650px){
+  .hero-art .hero-cover.gh-portrait,
+  .hero-art .hero-cover.gh-portrait:hover{transform:translate3d(8px,0,0) rotate(-5deg)!important;}
+}
+
+/* Discreet floating scroll-to-top control; present on every test page. */
+.gh-back-to-top{
+  position:fixed;right:clamp(16px,2.4vw,32px);
+  bottom:calc(20px + env(safe-area-inset-bottom,0px));
+  z-index:1003;
+  display:grid;place-items:center;
+  width:52px;height:52px;
+  border:1px solid #8f8b9a9c;border-radius:16px;
+  color:#f8f7ff;background:rgba(24,23,32,.9);
+  box-shadow:0 12px 35px #0009;
+  backdrop-filter:blur(14px);
+  cursor:pointer;
+  transition:background .22s,transform .22s,border-color .22s,box-shadow .22s;
+}
+.gh-back-to-top svg{display:block;width:23px;height:23px;stroke:currentColor;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.gh-back-to-top:hover,.gh-back-to-top:focus-visible{
+  transform:translateY(-4px);background:#383247;border-color:#d6c6fa;
+  box-shadow:0 15px 40px #000b;
+}
+body:has(#gh-music-dock.show) .gh-back-to-top{
+  bottom:calc(105px + env(safe-area-inset-bottom,0px));
+}
+@media(max-width:650px){
+  .gh-back-to-top{right:14px;bottom:calc(15px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:14px}
+  body:has(#gh-music-dock.show) .gh-back-to-top{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+}
+@media(prefers-reduced-motion:reduce){.gh-back-to-top{transition:none}}
+
+/* Preview v14: replay the MORE THAN A BEAT / БОЛЬШЕ ЧЕМ РИТМ fog reveal on every return. */
+.gh-scroll-motion .statement h2.gh-scroll-enter{
+  opacity:0;
+  filter:blur(16px);
+  transform:translate3d(0,76px,0) scale(.94);
+  clip-path:inset(10% 0 16% 0);
+  transition:
+    opacity 1.05s cubic-bezier(.19,1,.22,1),
+    filter 1.1s cubic-bezier(.19,1,.22,1),
+    transform 1.2s cubic-bezier(.19,1,.22,1),
+    clip-path 1.2s cubic-bezier(.19,1,.22,1);
+}
+.gh-scroll-motion .statement h2.gh-scroll-enter.gh-in{
+  opacity:1;
+  filter:blur(0);
+  transform:translate3d(0,0,0) scale(1);
+  clip-path:inset(0 0 0 0);
+}
+@media(prefers-reduced-motion:reduce){
+  .gh-scroll-motion .statement h2.gh-scroll-enter,
+  .gh-scroll-motion .statement h2.gh-scroll-enter.gh-in{
+    opacity:1!important;filter:none!important;
+    transform:none!important;clip-path:none!important;transition:none!important;
+  }
+}
+
+/* Preview v15: always-on native return-to-top anchor, independent of JavaScript. */
+html{scroll-behavior:smooth}
+#gh-preview-top{position:absolute;top:0;left:0;width:0;height:0;pointer-events:none}
+a.gh-back-to-top,
+a.gh-back-to-top:visited{
+  position:fixed!important;
+  right:clamp(16px,2.6vw,34px)!important;
+  bottom:calc(22px + env(safe-area-inset-bottom,0px))!important;
+  width:54px!important;height:54px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  z-index:1500!important;
+  border:1px solid #b9d880!important;
+  border-radius:15px!important;
+  background:#19221de8!important;
+  color:#d8ff54!important;
+  box-shadow:0 12px 36px #000b,0 0 18px #d8ff542b!important;
+  font-size:29px!important;font-weight:800!important;line-height:1!important;
+  text-decoration:none!important;
+  opacity:1!important;visibility:visible!important;
+  cursor:pointer!important;
+  -webkit-tap-highlight-color:transparent;
+}
+a.gh-back-to-top:hover,a.gh-back-to-top:focus-visible{
+  background:#293b2e!important;color:white!important;
+  transform:translateY(-4px);
+}
+a.gh-back-to-top svg{display:block;width:25px;height:25px;pointer-events:none}
+body:has(#gh-music-dock.show) a.gh-back-to-top{
+  bottom:calc(105px + env(safe-area-inset-bottom,0px))!important;
+}
+@media(max-width:650px){
+  a.gh-back-to-top{
+    right:14px!important;
+    bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;
+    width:48px!important;height:48px!important;
+  }
+  body:has(#gh-music-dock.show) a.gh-back-to-top{
+    bottom:calc(105px + env(safe-area-inset-bottom,0px))!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Preview v16 — shift the GREEN JACKET hero photo visibly to the right. */
+.hero-art .hero-cover.gh-portrait,
+.hero-art .hero-cover.gh-portrait:hover{
+  transform:translate3d(52px,0,0) rotate(-5deg);
+}
+@media(max-width:650px){
+  .hero-art .hero-cover.gh-portrait,
+  .hero-art .hero-cover.gh-portrait:hover{transform:translate3d(20px,0,0) rotate(-5deg);}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-art .hero-cover.gh-portrait,
+  .hero-art .hero-cover.gh-portrait:hover{transform:translate3d(52px,0,0) rotate(-5deg)!important;}
+}
+@media(prefers-reduced-motion:reduce) and (max-width:650px){
+  .hero-art .hero-cover.gh-portrait,
+  .hero-art .hero-cover.gh-portrait:hover{transform:translate3d(20px,0,0) rotate(-5deg)!important;}
+}
+/* Standalone, repeatable fog reveal for БОЛЬШЕ ЧЕМ РИТМ. */
+.statement h2.gh-fog-target{
+  opacity:0!important;
+  filter:blur(22px)!important;
+  transform:translate3d(0,76px,0) scale(.945)!important;
+  clip-path:inset(0 0 12% 0)!important;
+  transition:opacity 1.05s cubic-bezier(.19,1,.22,1),filter 1.05s cubic-bezier(.19,1,.22,1),transform 1.16s cubic-bezier(.19,1,.22,1),clip-path 1.16s cubic-bezier(.19,1,.22,1)!important;
+  will-change:opacity,filter,transform;
+}
+.statement h2.gh-fog-target.gh-fog-show{
+  opacity:1!important;
+  filter:blur(0)!important;
+  transform:translate3d(0,0,0) scale(1)!important;
+  clip-path:inset(0 0 0 0)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .statement h2.gh-fog-target,
+  .statement h2.gh-fog-target.gh-fog-show{
+    opacity:1!important;filter:none!important;transform:none!important;
+    clip-path:none!important;transition:none!important;
+  }
+}
