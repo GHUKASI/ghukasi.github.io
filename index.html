@@ -46,7 +46,51 @@ body:has(#gh-music-dock.show)>#gh-float-top{
  #gh-float-top{right:13px!important;width:48px!important;height:48px!important;font-size:26px!important}
 }
 @media(prefers-reduced-motion:reduce){#gh-float-top{transition:none!important}}
-</style></head><body><a id="gh-float-top" href="#gh-preview-top" aria-label="Наверх / Back to top" title="Наверх">↑</a><span id="gh-preview-top" aria-hidden="true"></span><div class="progress" aria-hidden="true"></div>
+</style><style id="gh-intro-loader-style">
+/* Original GHUKASI NEXT-style loading screen, restored for the main homepage. */
+#gh-intro-loader{position:fixed;inset:0;z-index:2147483500;background:#080c0c;color:#f4f5f2;display:grid;place-items:center;opacity:1;visibility:visible;pointer-events:auto;transition:opacity .65s cubic-bezier(.22,1,.36,1),visibility .65s}
+#gh-intro-loader.gh-intro-out{opacity:0;visibility:hidden;pointer-events:none}
+#gh-intro-loader .gh-load-content{width:min(74vw,460px);text-align:center}
+#gh-intro-loader .gh-load-mark{font:900 clamp(38px,8vw,85px)/1 'Archivo Black',sans-serif;letter-spacing:-.075em}
+#gh-intro-loader .gh-load-mark span{color:#d8ff54}
+#gh-intro-loader .gh-load-line{height:2px;background:#303b38;margin:24px 0 10px;overflow:hidden}
+#gh-intro-loader .gh-load-line i{display:block;height:100%;width:100%;background:#d8ff54;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+#gh-intro-loader .gh-load-meta{display:flex;justify-content:space-between;gap:14px;color:#9daea5;font:700 11px 'Space Grotesk',sans-serif;letter-spacing:.16em}
+@media(max-width:480px){#gh-intro-loader .gh-load-meta{font-size:9px;letter-spacing:.10em}}
+@media(prefers-reduced-motion:reduce){#gh-intro-loader{display:none!important}}
+</style></head><body><div id="gh-intro-loader" aria-hidden="true"><div class="gh-load-content"><div class="gh-load-mark">GHUK<span>A</span>SI</div><div class="gh-load-line"><i></i></div><div class="gh-load-meta"><span>EXPERIENCE LOADING</span><span id="gh-load-percent">0%</span></div></div></div>
+<script id="gh-intro-loader-script">
+(function(){
+  'use strict';
+  var el=document.getElementById('gh-intro-loader');
+  if(!el)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return;}
+  var bar=el.querySelector('.gh-load-line i');
+  var percent=document.getElementById('gh-load-percent');
+  var start=performance.now(),ended=false;
+  function tick(now){
+    if(ended)return;
+    var value=Math.min(92,Math.round((now-start)/12));
+    bar.style.transform='scaleX('+(value/100)+')';
+    percent.textContent=value+'%';
+    if(value<92)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  function finish(){
+    if(ended)return;
+    ended=true;
+    bar.style.transform='scaleX(1)';
+    percent.textContent='100%';
+    setTimeout(function(){
+      el.classList.add('gh-intro-out');
+      setTimeout(function(){el.remove()},750);
+    },320);
+  }
+  if(document.readyState==='complete')setTimeout(finish,900);
+  else window.addEventListener('load',function(){setTimeout(finish,Math.max(0,800-(performance.now()-start)))},{once:true});
+  setTimeout(finish,1800);
+})();
+</script><a id="gh-float-top" href="#gh-preview-top" aria-label="Наверх / Back to top" title="Наверх">↑</a><span id="gh-preview-top" aria-hidden="true"></span><div class="progress" aria-hidden="true"></div>
 <header class="header"><a class="logo" href="#top" aria-label="GHUKASI official website">GHUK<span class="logo-o">A</span>SI</a><nav aria-label="Main navigation"><a href="#music">RELEASES</a><a href="#catalog">ALL MUSIC</a><a href="#bio">THE ARTIST</a><a href="#video">WATCH</a></nav><div class="header-right"><a class="header-youtube" href="https://www.youtube.com/channel/UCEKyHcWGafzu1ec08nU2Ppw" target="_blank" rel="noopener noreferrer" aria-label="GHUKASI on YouTube"><span aria-hidden="true">▶</span><span class="header-youtube-label">YOUTUBE</span></a><details class="mobile-menu"><summary>MENU ☰</summary><div class="mobile-panel"><a href="#music">RELEASES</a><a href="#catalog">ALL MUSIC</a><a href="#bio">THE ARTIST</a><a href="#video">WATCH</a><a href="#listen">FOLLOW</a></div></details></div></header>
 <main id="top">
 <section class="hero" aria-labelledby="hero-title">
